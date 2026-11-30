@@ -1,0 +1,151 @@
+/* Travel Memory — токены, reset, типографика, темы. */
+
+:root {
+  /* Фон */
+  --bg-0: #050e1d;
+  --bg-1: #0b1a30;
+  --bg-glass: rgba(11, 26, 48, 0.55);
+
+  /* Текст */
+  --text-1: #eaf2ff;
+  --text-2: #93a7c4;
+  --text-3: #5b6f8c;
+
+  /* Акценты */
+  --coral: #ff6b6b;
+  --teal: #2dd4bf;
+  --trip-accent: var(--teal);
+
+  /* Стекло и границы */
+  --border-glass: rgba(234, 242, 255, 0.12);
+  --blur: blur(14px) saturate(160%);
+  --radius: 18px;
+
+  /* Тени */
+  --shadow-1: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 32px rgba(45, 212, 191, 0.25);
+
+  /* Типографика — системный стек, ноль внешних шрифтов */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Ритм */
+  --space: clamp(1rem, 2.5vw, 2rem);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur: 350ms;
+
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg-0: #f2f6fc;
+  --bg-1: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.65);
+  --text-1: #0b1a30;
+  --text-2: #44577a;
+  --text-3: #8b9cb8;
+  --border-glass: rgba(11, 26, 48, 0.1);
+  --shadow-1: 0 4px 20px rgba(11, 26, 48, 0.12);
+  color-scheme: light;
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  color: var(--text-1);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(45, 212, 191, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(255, 107, 107, 0.06), transparent 60%),
+    var(--bg-0);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+
+ul[class], ol[class] { list-style: none; padding: 0; }
+
+/* ---------- Типографика ---------- */
+
+h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.2; }
+h3 { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 600; }
+
+p { color: var(--text-2); }
+
+.date-badge {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--trip-accent, var(--teal));
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Утилиты ---------- */
+
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space);
+}
+
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--coral), var(--teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Focus ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Кнопки ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--border-glass);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.btn--primary {
+  background: var(--teal);
+  color: #04121c;
+  font-weight: 700;
+}
+
+.btn--primary:hover { box-shadow: var(--shadow-glow); transform: translateY(-2px); }
+
+body.nav-locked { overflow: hidden; }
