@@ -135,149 +135,81 @@ Network failure while opening this page: the site could not be reached. You may 
   .bp__meta { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ---------- 4.3 Excursions timeline ---------- */
+/* ---------- 4.4 Diary post ---------- */
 
-.timeline {
-  position: relative;
-  margin: 0;
-  padding: 0 0 0 var(--tm-space-6);
-  list-style: none;
-}
-
-/* Градиентная линия */
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--tm-sea-500), var(--tm-sky));
-  opacity: 0.35;
-}
-
-.timeline__fill {
-  position: absolute;
-  left: 7px;
-  top: 0;
-  width: 3px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--tm-sea-500), var(--tm-sky));
-  box-shadow: 0 0 12px rgba(20, 184, 166, 0.5);
-}
-
-.timeline__item { position: relative; margin-bottom: var(--tm-space-4); }
-
-.timeline__dot {
-  position: absolute;
-  left: calc(var(--tm-space-6) * -1 + 1px);
-  top: 14px;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--tag-color, var(--tm-sea-300));
-  box-shadow: 0 0 0 4px var(--tm-bg), 0 0 12px var(--tag-color, var(--tm-sea-300));
-}
-
-.timeline__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--tm-space-3);
-  width: 100%;
-  min-height: 44px;
-  padding: var(--tm-space-3) var(--tm-space-4);
-  text-align: left;
-  background: linear-gradient(120deg, var(--tm-surface), rgba(20, 48, 71, 0.55));
+.diary-post {
+  max-width: 640px;
+  background: var(--bg-glass);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
   border: 1px solid var(--tm-border);
   border-radius: var(--tm-radius-m);
-  color: var(--tm-text);
-  cursor: pointer;
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  padding: var(--tm-space-6);
 }
 
-.timeline__head:hover { transform: translateY(-2px); box-shadow: var(--tm-glow-sea); }
-
-.timeline__title { font-weight: 700; font-family: var(--tm-font-display); font-size: 1.05rem; }
-
-.timeline__badge {
-  font-family: var(--tm-font-mono);
-  font-size: 0.72rem;
-  padding: 0.15rem 0.55rem;
-  border-radius: var(--tm-radius-pill);
-  color: var(--tm-bg);
-  background: var(--tag-color, var(--tm-sea-300));
-  font-weight: 700;
-}
-
-.timeline__tag {
-  margin-left: auto;
-  font-size: 0.75rem;
-  color: var(--tm-faint);
-  font-family: var(--tm-font-mono);
-}
-
-.timeline__body {
-  margin: var(--tm-space-2) 0 0;
-  padding: var(--tm-space-4) var(--tm-space-5) var(--tm-space-4) var(--tm-space-6);
-  border-left: 2px solid var(--tm-border);
-  color: var(--tm-muted);
-}
-
-.timeline__body p:first-child { margin-top: 0; }
-
-.substeps { padding-left: 1.1rem; display: flex; flex-direction: column; gap: var(--tm-space-2); }
-
-.substeps li::marker { color: var(--tag-color); }
-
-/* Шкала высоты Тахталы */
-.altitude-scale {
-  position: relative;
-  height: 10px;
-  border-radius: 999px;
-  background: var(--tm-surface-2);
-  overflow: hidden;
-  margin-bottom: var(--tm-space-3);
-}
-
-.altitude-scale__fill {
-  position: absolute;
-  inset: 0 0 0 0;
-  width: 100%;
-  background: linear-gradient(90deg, var(--tm-sea-500), var(--tm-sky) 65%, #f1f5f9);
-}
-
-.altitude-scale__fill::after {
-  content: "0 м → 2365 м";
-  position: absolute;
-  inset: 0;
+.diary-post__head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-inline: var(--tm-space-2);
-  font-family: var(--tm-font-mono);
-  font-size: 0.62rem;
+  gap: var(--tm-space-3);
+  margin-bottom: var(--tm-space-5);
+}
+
+.diary-post__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 1.2rem;
   color: var(--tm-bg);
-  font-weight: 700;
+  background: linear-gradient(135deg, var(--tm-sea-300), var(--tm-sky));
 }
 
-/* Спидран последнего дня */
-.speedrun {
-  font-size: 1.05rem;
+.diary-post__author { display: block; font-weight: 700; color: var(--tm-text); }
+.diary-post__date { display: block; font-size: 0.8rem; color: var(--tm-faint); font-family: var(--tm-font-mono); }
+
+.diary-post__quote {
+  margin: 0 0 var(--tm-space-5);
+  font-family: var(--tm-font-display);
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  line-height: 1.5;
   color: var(--tm-text);
-  line-height: 2;
 }
 
-.speedrun__arrow {
+.money { padding: 0.05em 0.25em; border-radius: 6px; font-weight: 700; }
+.money--over { color: var(--tm-coral); background: rgba(255, 122, 89, 0.14); text-decoration: line-through; text-decoration-thickness: 2px; }
+.money--save { color: var(--tm-ok); background: rgba(52, 211, 153, 0.14); }
+
+.diary-post__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--tm-space-4);
+}
+
+.like {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tm-space-2);
+  min-height: 44px;
+  padding: 0 var(--tm-space-4);
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius-pill);
+  background: none;
+  color: var(--tm-muted);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.like:hover { color: var(--tm-coral); }
+
+.like[aria-pressed="true"] {
   color: var(--tm-coral);
-  font-weight: 700;
-  padding-inline: var(--tm-space-1);
+  border-color: rgba(255, 122, 89, 0.5);
+  box-shadow: 0 0 16px rgba(255, 122, 89, 0.25);
 }
 
-@media (max-width: 640px) {
-  .timeline { padding-left: var(--tm-space-5); }
-  .timeline__dot { left: calc(var(--tm-space-5) * -1 + 1px); }
-  .timeline__tag { margin-left: 0; flex-basis: 100%; }
-  .timeline__body { padding-left: var(--tm-space-4); }
-}
+.like__count { font-family: var(--tm-font-mono); }
+
+.diary-post__tags { font-family: var(--tm-font-mono); font-size: 0.8rem; color: var(--tm-sky); }

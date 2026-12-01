@@ -81,87 +81,33 @@
 
         <section id="adventures" aria-labelledby="adv-title">
           <h2 id="adv-title">Приключения</h2>
-
-          <ol class="timeline" aria-label="Хронология приключений">
-            <li class="timeline__item reveal" data-tag="mountains" style="--tag-color: var(--tm-sea-300)">
-              <button class="timeline__head" type="button" aria-expanded="false" aria-controls="tl-1">
-                <span class="timeline__dot" aria-hidden="true"></span>
-                <span class="timeline__title">Текирова → гора Чалыш</span>
-                <span class="timeline__tag">Горы · пешком</span>
-              </button>
-              <div class="timeline__body" id="tl-1" role="region" hidden>
-                <p>Пешая прогулка от отеля к горе Чалыш: сосны, солёный ветер и первый вид на Средиземное море сверху. Залез на гору полностью пешком — и это было лучшее решение дня.</p>
-              </div>
-            </li>
-
-            <li class="timeline__item reveal" data-tag="mountains" style="--tag-color: var(--tm-sky)">
-              <button class="timeline__head" type="button" aria-expanded="false" aria-controls="tl-2">
-                <span class="timeline__dot" aria-hidden="true"></span>
-                <span class="timeline__title">Гора Тахталы</span>
-                <span class="timeline__badge">2365 м</span>
-                <span class="timeline__tag">Горы · подъёмник</span>
-              </button>
-              <div class="timeline__body" id="tl-2" role="region" hidden>
-                <div class="altitude-scale" aria-hidden="true">
-                  <span class="altitude-scale__fill"></span>
-                </div>
-                <p>Подъём на фуникулёре Олимпос-Тахталы: 2365 метров над уровнем моря. Внизу — море и пляжи, наверху — снег и облака под ногами. Мини-шкала высоты показывает, какая это пропасть между уровнем моря и вершиной.</p>
-              </div>
-            </li>
-
-            <li class="timeline__item reveal" data-tag="city" style="--tag-color: var(--tm-sand-400)">
-              <button class="timeline__head" type="button" aria-expanded="false" aria-controls="tl-3">
-                <span class="timeline__dot" aria-hidden="true"></span>
-                <span class="timeline__title">Маршрутка в Кемер и обратно</span>
-                <span class="timeline__tag">Город</span>
-              </button>
-              <div class="timeline__body" id="tl-3" role="region" hidden>
-                <p>Локальный колорит: долмуш, водители-асы, базар в Кемере и обратная дорога с полными пакетами гранатов. Дешевле любой экскурсии и в сто раз колоритнее.</p>
-              </div>
-            </li>
-
-            <li class="timeline__item reveal timeline__item--main" data-tag="sea" style="--tag-color: var(--tm-magenta)">
-              <button class="timeline__head" type="button" aria-expanded="false" aria-controls="tl-4">
-                <span class="timeline__dot" aria-hidden="true"></span>
-                <span class="timeline__title">Морская экскурсия на яхте: Демре — Мира — Кекова</span>
-                <span class="timeline__badge">соль поездки</span>
-                <span class="timeline__tag">Море</span>
-              </button>
-              <div class="timeline__body" id="tl-4" role="region" hidden>
-                <ul class="substeps">
-                  <li>🏛 Древний храм Святителя Николая Чудотворца в Демре (город Мира)</li>
-                  <li>🌊 Плавание вдоль острова Кекова — древний ликийский город, ушедший под воду: сквозь бирюзовую воду видны затонувшие стены и ступени</li>
-                  <li>🎶 Купание в бухте, музыка Таркана на яхте и танцы до темна</li>
-                  <li>🇬🇷 Проплывали недалеко от греческого Родоса — до него было рукой подать</li>
-                  <li>⚓ Остановка в городке Финике</li>
-                </ul>
-              </div>
-            </li>
-
-            <li class="timeline__item reveal timeline__item--speedrun" data-tag="city" style="--tag-color: var(--tm-coral)">
-              <button class="timeline__head" type="button" aria-expanded="false" aria-controls="tl-5">
-                <span class="timeline__dot" aria-hidden="true"></span>
-                <span class="timeline__title">Последний день — спидран</span>
-                <span class="timeline__tag">Город</span>
-              </button>
-              <div class="timeline__body" id="tl-5" role="region" hidden>
-                <p class="speedrun">
-                  🐠 Океанариум в Анталье <span class="speedrun__arrow">→</span>
-                  🏨 возврат в отель <span class="speedrun__arrow">→</span>
-                  🧳 сборы <span class="speedrun__arrow">→</span>
-                  ✈️ снова в аэропорт Антальи
-                </p>
-                <p>Классика последнего дня: засчитан как отдельное приключение.</p>
-              </div>
-            </li>
-          </ol>
-
+          <!-- Timeline: коммиты №5–6 -->
         </section>
 
         <section id="diary" aria-labelledby="diary-title">
           <h2 id="diary-title">Из личного дне
 вника</h2>
-          <!-- Diary post: коммит №7 -->
+
+          <article class="diary-post reveal">
+            <header class="diary-post__head">
+              <span class="diary-post__avatar" aria-hidden="true">G</span>
+              <div>
+                <span class="diary-post__author">Гоша</span>
+                <time class="diary-post__date" datetime="2017-04">весна 2017</time>
+              </div>
+            </header>
+            <blockquote class="diary-post__quote">
+              «За территорией отеля те же самые экскурсии буквально в 2 раза дешевле.
+              Я потратил <mark class="money money--over">50 долларов</mark> на экскурсию у гида,
+              хотя мог потратить <mark class="money money--save">25</mark>, если бы поискал у местных.
+              Зато я ощущаю себя богатым человеком, который сорит деньгами!»
+            </blockquote>
+            <footer class="diary-post__foot">
+              <button class="like" type="button" aria-pressed="false">♥ <span class="like__count">1</span></button>
+              <span class="diary-post__tags">#Турция2017 #урокпутешественника</span>
+            </footer>
+          </article>
+
         </section>
 
         <section id="gallery" aria-labelledby="gallery-title">
