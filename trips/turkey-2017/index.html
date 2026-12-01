@@ -92,52 +92,19 @@
 
         <section id="gallery" aria-labelledby="gallery-title">
           <h2 id="gallery-title">Фото и видео</h2>
-
-          <ul class="gallery">
-            <li><figure class="gallery__item reveal">
-              <button class="gallery__media" type="button" data-type="photo" data-full="" data-caption="Текирова, вид на море" style="--ph-a:#14b8a6; --ph-b:#0a1c2b" aria-label="Открыть фото: Текирова, вид на море">
-                <span class="gallery__ph" aria-hidden="true">📷</span>
-              </button>
-              <figcaption>Текирова, вид на море</figcaption>
-            </figure></li>
-            <li><figure class="gallery__item reveal">
-              <button class="gallery__media" type="button" data-type="photo" data-full="" data-caption="Гора Чалыш, тропа" style="--ph-a:#38bdf8; --ph-b:#0a1c2b" aria-label="Открыть фото: Гора Чалыш, тропа">
-                <span class="gallery__ph" aria-hidden="true">📷</span>
-              </button>
-              <figcaption>Гора Чалыш, тропа</figcaption>
-            </figure></li>
-            <li><figure class="gallery__item reveal">
-              <button class="gallery__media" type="button" data-type="photo" data-full="" data-caption="Тахталы, вершина 2365 м" style="--ph-a:#5eead4; --ph-b:#0a1c2b" aria-label="Открыть фото: Тахталы, вершина">
-                <span class="gallery__ph" aria-hidden="true">📷</span>
-              </button>
-              <figcaption>Тахталы, вершина 2365 м</figcaption>
-            </figure></li>
-            <li><figure class="gallery__item reveal">
-              <button class="gallery__media" type="button" data-type="photo" data-full="" data-caption="Яхта у Кековой" style="--ph-a:#14b8a6; --ph-b:#06131f" aria-label="Открыть фото: Яхта у Кековой">
-                <span class="gallery__ph" aria-hidden="true">📷</span>
-              </button>
-              <figcaption>Яхта у Кековой</figcaption>
-            </figure></li>
-            <li><figure class="gallery__item reveal">
-              <button class="gallery__media" type="button" data-type="photo" data-full="" data-caption="Храм Николая Чудотворца, Демре" style="--ph-a:#e8c98a; --ph-b:#0a1c2b" aria-label="Открыть фото: Храм в Демре">
-                <span class="gallery__ph" aria-hidden="true">📷</span>
-              </button>
-              <figcaption>Храм Николая Чудотворца, Демре</figcaption>
-            </figure></li>
-            <li><figure class="gallery__item reveal">
-              <button class="gallery__media" type="button" data-type="video" data-full="" data-caption="Ролик хранится в альбоме ВК" style="--ph-a:#f472b6; --ph-b:#06131f" aria-label="Открыть видео: танцы под Таркана">
-                <span class="gallery__ph" aria-hidden="true">▶</span>
-                <span class="gallery__badge">▶ ВК-видео</span>
-              </button>
-              <figcaption>Видео из ВК: танцы под Таркана</figcaption>
-            </figure></li>
-          </ul>
-
+          <!-- Gallery + lightbox: коммит №8 -->
         </section>
 
-        <aside class="trip-stats" aria-label="Итоги поездки">
+        <aside class="trip-stats reveal" aria-label="Итоги поездки">
           <h2>Итоги</h2>
-          <!-- Counters: коммит №9 -->
+          <dl class="trip-stats__grid">
+            <div class="stat"><dt>ночей</dt><dd><span class="stat__num" data-target="6">0</span></dd></div>
+            <div class="stat"><dt>метров высоты</dt><dd><span class="stat__num" data-target="2365">0</span></dd></div>
+            <div class="stat"><dt>горы</dt><dd><span class="stat__num" data-target="2">0</span></dd></div>
+            <div class="stat"><dt>яхта</dt><dd><span class="stat__num" data-target="1">0</span></dd></div>
+            <div class="stat stat--sand"><dt>$ урок</dt><dd><span class="stat__num" data-target="50">0</span></dd></div>
+            <div class="stat"><dt>дней</dt><dd><span class="stat__num" data-target="6">0</span></dd></div>
+          </dl>
         </aside>
 
         <footer class="trip-footer">
@@ -147,19 +114,7 @@
     </article>
   </main>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Просмотр медиа">
-    <div class="lightbox__inner">
-      <div class="lightbox__stage" aria-live="polite"></div>
-      <div class="lightbox__bar">
-        <span class="lightbox__caption"></span>
-        <div class="lightbox__controls">
-          <button type="button" class="lightbox__prev" aria-label="Предыдущее">‹</button>
-          <button type="button" class="lightbox__next" aria-label="Следующее">›</button>
-          <button type="button" class="lightbox__close" aria-label="Закрыть (Esc)">×</button>
-        </div>
-      </div>
-    </div>
-  </dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр медиа"></dialog>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
