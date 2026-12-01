@@ -1,66 +1,239 @@
 /* Travel Memory — страница «Турция, весна 2017» (лонгрид). Скоуп: .trip-turkey-2017 */
 
-.trip-turkey-2017 .trip-longread {
-  /* палитра и ритм добавляются в коммите №2 */
+/* ---------- 2. Дизайн-токены страницы (page-level расширение) ---------- */
+
+.trip-turkey-2017 {
+  /* Подложка: глубокая ночь Средиземного моря */
+  --tm-bg:        #06131f;
+  --tm-bg-2:      #0a1c2b;
+  --tm-surface:   #0f2436;
+  --tm-surface-2: #143047;
+  --tm-overlay:   rgba(6, 19, 31, .72);
+  --tm-border:    rgba(94, 234, 212, .16);
+
+  /* Бирюзовая лагуна — доминирующее семейство */
+  --tm-sea-100: #ccfbf1;
+  --tm-sea-300: #5eead4;
+  --tm-sea-500: #14b8a6;
+  --tm-sea-700: #0f766e;
+
+  /* Песочный берег — тёплый акцент (цена, урок) */
+  --tm-sand-200: #f6e7c9;
+  --tm-sand-400: #e8c98a;
+  --tm-sand-600: #c9a15f;
+
+  /* Закат и вечерняя музыка */
+  --tm-coral:   #ff7a59;
+  --tm-magenta: #f472b6;
+
+  /* Электрик-небо: ссылки и интерактив */
+  --tm-sky: #38bdf8;
+
+  /* Текст и нейтрали */
+  --tm-text:  #eaf6f6;
+  --tm-muted: #9db4c0;
+  --tm-faint: #6b8494;
+
+  /* Семантика */
+  --tm-ok:     #34d399;
+  --tm-warn:   #fbbf24;
+  --tm-danger: #f87171;
+  --tm-info:   #60a5fa;
+
+  /* Форма и глубина */
+  --tm-radius-s: 10px;
+  --tm-radius-m: 16px;
+  --tm-radius-l: 24px;
+  --tm-radius-pill: 999px;
+  --tm-shadow-1: 0 6px 20px rgba(0,0,0,.35);
+  --tm-shadow-2: 0 18px 48px rgba(0,0,0,.45);
+  --tm-glow-sea: 0 0 0 1px rgba(94,234,212,.25), 0 12px 40px rgba(20,184,166,.18);
+
+  /* Типографика (системные стеки, без CDN) */
+  --tm-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --tm-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --tm-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+  /* Ритм и каркас */
+  --tm-space-1: 4px;  --tm-space-2: 8px;  --tm-space-3: 12px; --tm-space-4: 16px;
+  --tm-space-5: 24px; --tm-space-6: 32px; --tm-space-7: 48px; --tm-space-8: 72px;
+  --tm-maxw: 1080px;
+  --tm-nav-h: 56px;
+
+  /* Локальная подложка страницы: глубокая ночь + бирюзовое свечение */
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgba(20, 184, 166, 0.14), transparent 60%),
+    radial-gradient(700px 400px at -10% 25%, rgba(56, 189, 248, 0.08), transparent 60%),
+    var(--tm-bg);
+  color: var(--tm-text);
+  font-family: var(--tm-font-body);
 }
 
-/* Прогресс чтения (заполнение в коммите №9) */
+/* ---------- Кастомный скроллбар в палитре страницы ---------- */
+
+.trip-turkey-2017 body { scrollbar-color: var(--tm-sea-700) var(--tm-bg-2); }
+
+@supports selector(::-webkit-scrollbar) {
+  .trip-turkey-2017 ::-webkit-scrollbar { width: 10px; height: 10px; }
+  .trip-turkey-2017 ::-webkit-scrollbar-track { background: var(--tm-bg-2); }
+  .trip-turkey-2017 ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--tm-sea-500), var(--tm-sea-700));
+    border-radius: 999px;
+    border: 2px solid var(--tm-bg-2);
+  }
+  .trip-turkey-2017 ::-webkit-scrollbar-thumb:hover { background: var(--tm-sea-300); }
+}
+
+/* ---------- Типографика страницы ---------- */
+
+.trip-turkey-2017 h1,
+.trip-turkey-2017 h2,
+.trip-turkey-2017 h3 {
+  font-family: var(--tm-font-display);
+  color: var(--tm-text);
+}
+
+.trip-turkey-2017 h2 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  display: flex;
+  align-items: center;
+  gap: var(--tm-space-3);
+}
+
+.trip-turkey-2017 h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--tm-border), transparent);
+}
+
+.trip-turkey-2017 .hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.trip-turkey-2017 a { color: var(--tm-sky); }
+
+/* ---------- Прогресс чтения ---------- */
+
 .read-progress {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   height: 3px;
   z-index: 100;
-  background: transparent;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--tm-sea-500), var(--tm-sky));
+}
+
+/* ---------- Hero: слоистые градиенты, волны, зерно ---------- */
+
+.trip-turkey-2017 .hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--tm-space-8) var(--tm-space-7);
+  background:
+    linear-gradient(180deg,
+      rgba(94, 234, 212, 0.10) 0%,
+      rgba(20, 184, 166, 0.05) 45%,
+      transparent 100%);
+}
+
+.trip-turkey-2017 .hero::before {
+  /* тонкий SVG-паттерн волн */
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 120px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 12 Q 15 4 30 12 T 60 12 T 90 12 T 120 12' fill='none' stroke='%235eead4' stroke-opacity='.14' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x;
   pointer-events: none;
 }
 
-/* Hero */
-.trip-turkey-2017 .hero { padding-block: 48px; }
+.trip-turkey-2017 .hero::after {
+  /* зерно по краям */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.trip-turkey-2017 .hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--tm-maxw);
+}
 
 .trip-turkey-2017 .hero__kicker {
-  font-family: var(--font-mono);
+  font-family: var(--tm-font-mono);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.8rem;
-  color: var(--teal);
+  color: var(--tm-sea-300);
 }
 
-.trip-turkey-2017 .hero__lead { font-size: 1.15rem; margin-block: 0.5rem 1rem; }
+.trip-turkey-2017 .hero__lead {
+  font-size: 1.15rem;
+  max-width: 52ch;
+  color: var(--tm-muted);
+  margin-block: var(--tm-space-2) var(--tm-space-4);
+}
 
 .trip-turkey-2017 .hero__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--tm-space-2);
   padding: 0;
 }
 
 .trip-turkey-2017 .hero__meta li {
-  font-family: var(--font-mono);
+  font-family: var(--tm-font-mono);
   font-size: 0.8rem;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--border-glass);
-  border-radius: 999px;
-  color: var(--text-2);
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius-pill);
+  color: var(--tm-sea-100);
+  background: rgba(15, 36, 54, 0.5);
 }
 
-/* Sticky-оглавление */
+/* scroll-hint */
+.trip-turkey-2017 .hero__hint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--tm-space-3);
+  transform: translateX(-50%);
+  color: var(--tm-faint);
+  font-size: 1.2rem;
+  animation: tm-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes tm-bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+
+/* ---------- Sticky-оглавление ---------- */
+
 .chapter-nav {
   position: sticky;
   top: 64px;
   z-index: 30;
-  background: var(--bg-glass);
+  background: rgba(10, 28, 43, 0.75);
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
-  border-block: 1px solid var(--border-glass);
-  margin-block: 24px;
+  border-block: 1px solid var(--tm-border);
+  margin-block: var(--tm-space-6);
 }
 
 .chapter-nav__inner {
   display: flex;
-  gap: 1rem;
+  gap: var(--tm-space-5);
   overflow-x: auto;
+  max-width: var(--tm-maxw);
   scroll-snap-type: x proximity;
 }
 
@@ -68,20 +241,57 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 0.25rem;
+  padding: 0 var(--tm-space-1);
   text-decoration: none;
-  color: var(--text-2);
+  color: var(--tm-muted);
   white-space: nowrap;
+  font-size: 0.95rem;
   border-bottom: 2px solid transparent;
+  transition: color var(--dur) var(--ease);
 }
 
-.chapter-nav a:hover { color: var(--text-1); }
-.chapter-nav a.is-active { color: var(--teal); border-bottom-color: var(--teal); }
+.chapter-nav a:hover { color: var(--tm-text); }
+.chapter-nav a:focus-visible {
+  outline: 2px solid var(--tm-sea-300);
+  outline-offset: 2px;
+}
+.chapter-nav a.is-active { color: var(--tm-sea-300); border-bottom-color: var(--tm-sea-300); }
+
+/* ---------- Секции ---------- */
+
+.trip-turkey-2017 .trip-longread > .container { max-width: var(--tm-maxw); }
 
 .trip-turkey-2017 section,
-.trip-turkey-2017 .trip-stats { scroll-margin-top: calc(64px + 44px + 24px); }
+.trip-turkey-2017 .trip-stats {
+  scroll-margin-top: calc(64px + 48px);
+  padding-block: var(--tm-space-6);
+}
 
-.trip-turkey-2017 section { padding-block: 32px; }
-.trip-turkey-2017 section h2 { margin-bottom: 16px; }
+.trip-turkey-2017 section h2 { margin-bottom: var(--tm-space-5); }
 
-.trip-footer { padding-block: 48px; text-align: center; }
+.trip-turkey-2017 .trip-longread p { color: var(--tm-muted); }
+
+/* ---------- Reveal (класс из animations.css, тонировка страницы) ---------- */
+
+.trip-turkey-2017 .reveal.is-visible { animation: none; }
+
+/* ---------- Футер страницы ---------- */
+
+.trip-turkey-2017 .trip-footer {
+  padding-block: var(--tm-space-8);
+  text-align: center;
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 480px) {
+  .trip-turkey-2017 .hero { padding-block: var(--tm-space-7) var(--tm-space-6); }
+  .chapter-nav__inner { gap: var(--tm-space-4); }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-turkey-2017 .hero__hint { animation: none; }
+  .read-progress { transition: none; }
+}
