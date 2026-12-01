@@ -871,3 +871,30 @@ uted);
 @media (max-width: 640px) {
   .trip-stats__grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+
+/* ---------- Баннер-ссылка на лонгрид (на trip-странице Турции) ---------- */
+
+.longread-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tm-space-1);
+  margin-block: var(--tm-space-5);
+  padding: var(--tm-space-5);
+  text-decoration: none;
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius-m);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.longread-banner:hover { transform: translateY(-4px); box-shadow: var(--tm-glow-sea); }
+
+.longread-banner__kicker {
+  font-family: var(--tm-font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tm-sea-300);
+}
+
+.longread-banner__title { font-weight: 700; color: var(--tm-text); }
