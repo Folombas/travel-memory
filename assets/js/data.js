@@ -23,6 +23,7 @@ window.TRAVEL_DATA = {
       stopovers: [],
       accent: '#f59e0b',
       cover: 'assets/images/covers/turkey-2017.svg',
+    longread: "trips/turkey-2017/index.html",
       gallery: [
         { src: 'assets/images/gallery/turkey-2017-1.svg', alt: 'Стамбул на рассвете' },
         { src: 'assets/images/gallery/turkey-2017-2.svg', alt: 'Шары над Каппадокией' },
