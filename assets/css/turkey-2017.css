@@ -134,3 +134,92 @@ Network failure while opening this page: the site could not be reached. You may 
   .bp__plane { transform: rotate(90deg); align-self: center; }
   .bp__meta { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---------- 4.2 Tour & hotel card ---------- */
+
+.tour-card {
+  position: relative;
+  background: linear-gradient(160deg, var(--tm-surface), var(--tm-bg-2));
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius-l);
+  box-shadow: var(--tm-shadow-1);
+  padding: var(--tm-space-6);
+  max-width: 560px;
+}
+
+.tour-card__badge {
+  position: absolute;
+  top: calc(var(--tm-space-5) * -0.75);
+  left: var(--tm-space-5);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--tm-radius-pill);
+  background: var(--tm-coral);
+  color: #2b0f08;
+  font-weight: 700;
+  font-size: 0.8rem;
+  box-shadow: 0 6px 18px rgba(255, 122, 89, 0.35);
+}
+
+.tour-card__price {
+  margin: var(--tm-space-4) 0 var(--tm-space-3);
+  display: flex;
+  align-items: baseline;
+  gap: var(--tm-space-2);
+}
+
+.tour-card__price-value {
+  font-family: var(--tm-font-mono);
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 700;
+  color: var(--tm-sand-400);
+  letter-spacing: -0.01em;
+}
+
+.tour-card__price-cur {
+  font-family: var(--tm-font-mono);
+  font-size: 1.4rem;
+  color: var(--tm-sand-600);
+}
+
+.tour-card__hotel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tm-space-2);
+  font-size: 1.2rem;
+  margin: 0 0 var(--tm-space-1);
+}
+
+.tour-card__stars { display: inline-flex; gap: 2px; }
+.tour-card__stars svg { fill: var(--tm-sand-400); }
+
+.tour-card__location { color: var(--tm-muted); margin-bottom: var(--tm-space-5); }
+
+.tour-card__facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--tm-space-4) var(--tm-space-5);
+  margin: 0;
+}
+
+.tour-card__facts dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tm-faint);
+}
+
+.tour-card__facts dd { margin: 2px 0 0; color: var(--tm-text); }
+
+.chip {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--tm-radius-pill);
+  font-size: 0.78rem;
+}
+
+.chip--ok {
+  color: var(--tm-ok);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.1);
+}
