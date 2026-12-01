@@ -1,6 +1,3 @@
-// Travel Memory — данные сайта. Редактируется вручную, представление только читает.
-// Работает на file://: никаких fetch, обычный глобальный объект.
-
 window.TRAVEL_DATA = {
   author: {
     name: 'Гоша',
@@ -25,9 +22,12 @@ window.TRAVEL_DATA = {
       cover: 'assets/images/covers/turkey-2017.svg',
     longread: "trips/turkey-2017/index.html",
       gallery: [
-        { src: 'assets/images/gallery/turkey-2017-1.svg', alt: 'Стамбул на рассвете' },
-        { src: 'assets/images/gallery/turkey-2017-2.svg', alt: 'Шары над Каппадокией' },
-        { src: 'assets/images/gallery/turkey-2017-3.svg', alt: 'Босфор вечером' }
+        { src: 'assets/images/turkey/tahtali.jpg', alt: 'Тахталы, вершина 2365 м' },
+        { src: 'assets/images/turkey/yacht.jpg', alt: 'Яхта у берегов Кековы' },
+        { src: 'assets/images/turkey/more.jpg', alt: 'Купание в Средиземном море' },
+        { src: 'assets/images/turkey/cocktail.jpg', alt: 'Коктейль у бассейна отеля' },
+        { src: 'assets/images/turkey/tekirova.jpg', alt: 'Прогулка по Текирова' },
+        { src: 'assets/images/turkey/finike.jpg', alt: 'Знак Финике на берегу моря' }
       ],
       story: 'Первый вылет за границу — и сразу ощущение, что мир огромный. Стамбул встретил криками чаек над Босфором, запахом жареной кукурузы и минаретами мечетей на закате. В Каппадокии я встал в четыре утра ради рассвета с сотнями воздушных шаров и не пожалел ни минуты. Тогда я понял: это была не поездка, а начало привычки.',
       highlights: ['Воздушные шары над Каппадокией', 'Гранд-базар и уличная еда', 'Закатный паром через Босфор'],
@@ -44,7 +44,8 @@ window.TRAVEL_DATA = {
       dateLabel: 'Лето 2017',
       sortKey: '2017-07',
       cities: ['Пунта-Кана'],
-      stopovers: [],
+      stopover
+s: [],
       accent: '#22d3ee',
       cover: 'assets/images/covers/dominican-2017.svg',
       gallery: [
@@ -78,7 +79,8 @@ window.TRAVEL_DATA = {
       story: 'Самый насыщенный роуд-трип: три страны, горы, фьорды и Адриатика за один отпуск. Котор с его крепостью и котами, бирюзовая вода албанской ривьеры и ночная энергия Белграда — каждый день был контрастным. Балканы научили меня, что самое вкусное путешествие — то, где план меняется по ходу.',
       highlights: ['Крепость Котора', 'Пляжи Ксамлиля', 'Калемегдан на закате'],
       tags: ['roadtrip', 'nature', 'culture'],
-      stats: { days: 18, cities: 3, photos: 1200 }
+      sta
+ts: { days: 18, cities: 3, photos: 1200 }
     },
     {
       id: 'thailand-2018',
@@ -121,7 +123,8 @@ window.TRAVEL_DATA = {
         { src: 'assets/images/gallery/philippines-2019-2.svg', alt: 'Джипни в Себу' },
         { src: 'assets/images/gallery/philippines-2019-3.svg', alt: 'Рифы и рыбки' }
       ],
-      story: 'Летел через Гуанчжоу, а попал будто на край света: известковые скалы, бирюзовые лагуны и лодки-банки. Островные переправы, дешёвые джипни и лучшие манго в жизни. Филиппины — это про дорогу: добираться долго, но каждый километр окупается видом из окна.',
+      story: 'Летел через Гуанчжоу, а попал будто на край света: известковые скалы, бирюзовые лагуны и лодк
+и-банки. Островные переправы, дешёвые джипни и лучшие манго в жизни. Филиппины — это про дорогу: добираться долго, но каждый километр окупается видом из окна.',
       highlights: ['Лагунный тур в Эль-Нидо', 'Водопад Кавасан', 'Плавание с черепахами'],
       tags: ['islands', 'nature', 'adventure'],
       stats: { days: 15, cities: 2, photos: 1100 }
@@ -164,7 +167,8 @@ window.TRAVEL_DATA = {
       cover: 'assets/images/covers/spain-2020.svg',
       gallery: [
         { src: 'assets/images/gallery/spain-2020-1.svg', alt: 'Саграда Фамилия' },
-        { src: 'assets/images/gallery/spain-2020-2.svg', alt: 'Парк Гуэля' },
+
+  { src: 'assets/images/gallery/spain-2020-2.svg', alt: 'Парк Гуэля' },
         { src: 'assets/images/gallery/spain-2020-3.svg', alt: 'Улицы Мадрида' }
       ],
       story: 'Последняя большая поездка перед пандемийной паузой: Гауди, хамон и весеннее солнце. Барселона показала, как город может быть архитектурой, а Мадрид — как ночь может быть искусством. Ценю это путешествие вдвойне: тогда ещё никто не знал, как долго закроются границы.',
