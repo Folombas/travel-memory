@@ -6,7 +6,38 @@
   var inited = false;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function initReadProgress() { /* коммит №9 */ }
+  function initReadProgress() {
+    var bar = document.querySelector('.read-progress');
+    var nav = document.querySelector('.chapter-nav');
+    if (bar && !bar.dataset.inited) {
+      bar.dataset.inited = '1';
+      var update = function () {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var p = max > 0 ? window.scrollY / max : 1;
+        bar.style.transform = 'scaleX(' + p + ')';
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+
+    // Активный пункт оглавления
+    if (nav && !nav.dataset.inited && 'IntersectionObserver' in window) {
+      nav.dataset.inited = '1';
+      var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          links.forEach(function (a) { a.classList.remove('is-active'); });
+          var idx = sections.indexOf(entry.target);
+          if (idx > -1) links[idx].classList.add('is-active');
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      sections.forEach(function (s) { if (s) io.observe(s); });
+    }
+  }
 
   function initReveal() {
     var targets = document.querySelectorAll('.reveal:not(.is-visible)');
@@ -48,7 +79,8 @@
     // Клавиатура: стрелки между пунктами
     timeline.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-      var idx = heads.indexOf(document.activeElement);
+      var 
+idx = heads.indexOf(document.activeElement);
       if (idx === -1) return;
       e.preventDefault();
       var next = e.key === 'ArrowDown' ? (idx + 1) % heads.length : (idx - 1 + heads.length) % heads.length;
@@ -98,7 +130,7 @@
       caption.textContent = item.dataset.caption + (item.dataset.type === 'video' ? ' · ролик хранится в альбоме ВК' : '');
     }
 
-    function open(i, trigger) {
+   function open(i, trigger) {
       lastTrigger = trigger || null;
       show(i);
       dialog.showModal();
@@ -132,7 +164,37 @@
     });
   }
 
-  function initCounters() { /* коммит №9 */ }
+  function initCounters() {
+    var nums = document.querySelectorAll('.trip-stats .stat__num');
+    if (!nums.length) return;
+    var animate = function (el) {
+      var target = parseInt(el.dataset.target, 10) || 0;
+      if (reducedMotion.matches) { el.textContent = String(target); return; }
+      var start = null;
+      var step = function (ts) {
+        if (start === null) start = ts;
+        var progress = Math.min((ts - start) / 1200, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = String(Math.round(eased * target));
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      nums.forEach(function (n) { n.textContent = n.dataset.target; });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animate(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    nums.forEach(function (n) { io.observe(n); });
+  }
 
   function initDiaryLike() {
     var like = document.querySelector('.like');
@@ -165,6 +227,7 @@
     initReadProgress();
     initReveal();
     initTimeline();
+
     initGallery();
     initCounters();
     initDiaryLike();
