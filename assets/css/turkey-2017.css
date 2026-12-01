@@ -56,7 +56,8 @@
 
   /* Ритм и каркас */
   --tm-space-1: 4px;  --tm-space-2: 8px;  --tm-space-3: 12px; --tm-space-4: 16px;
-  --tm-space-5: 24px; --tm-space-6: 32px; --tm-space-7: 48px; --tm-space-8: 72px;
+  --tm-space-5: 24px; --tm-space-6: 32px; --tm-space-7
+: 48px; --tm-space-8: 72px;
   --tm-maxw: 1080px;
   --tm-nav-h: 56px;
 
@@ -133,7 +134,8 @@
   padding-block: var(--tm-space-8) var(--tm-space-7);
   background:
     linear-gradient(180deg,
-      rgba(94, 234, 212, 0.10) 0%,
+      rgba(94, 234,
+ 212, 0.10) 0%,
       rgba(20, 184, 166, 0.05) 45%,
       transparent 100%);
 }
@@ -205,7 +207,8 @@
 
 @keyframes tm-bob {
   0%, 100% { transform: translateX(-50%); }
-  50% { transform: translate(-50%, 6px); }
+  50
+% { transform: translate(-50%, 6px); }
 }
 
 /* ---------- Sticky-оглавление ---------- */
@@ -280,7 +283,8 @@
 .boarding-pass {
   display: flex;
   background: linear-gradient(135deg, var(--tm-surface), var(--tm-surface-2));
-  border: 1px solid var(--tm-border);
+  border: 1px solid var(--tm-bord
+er);
   border-radius: var(--tm-radius-m);
   box-shadow: var(--tm-shadow-2);
   transform: rotate(-0.5deg);
@@ -366,7 +370,8 @@
   justify-content: center;
   gap: var(--tm-space-3);
   border-left: 2px dashed var(--tm-border);
-  padding: var(--tm-space-4);
+  padding:
+ var(--tm-space-4);
 }
 
 .bp__barcode {
@@ -446,7 +451,8 @@
 .tour-card__price-cur {
   font-family: var(--tm-font-mono);
   font-size: 1.4rem;
-  color: var(--tm-sand-600);
+  color: var(--tm-
+sand-600);
 }
 
 .tour-card__hotel {
@@ -540,7 +546,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--tm-space-3);
+  gap: 
+var(--tm-space-3);
   width: 100%;
   min-height: 44px;
   padding: var(--tm-space-3) var(--tm-space-4);
@@ -615,7 +622,8 @@
 }
 
 .speedrun__arrow {
-  color: var(--tm-coral);
+  color: var(--tm-cor
+al);
   font-weight: 700;
   padding-inline: var(--tm-space-1);
 }
@@ -688,7 +696,8 @@
   padding: 0 var(--tm-space-4);
   border: 1px solid var(--tm-border);
   border-radius: var(--tm-radius-pill);
-  background: none;
+  backgr
+ound: none;
   color: var(--tm-muted);
   cursor: pointer;
   transition: color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
@@ -764,7 +773,8 @@
 .gallery figcaption {
   margin-top: var(--tm-space-2);
   font-size: 0.85rem;
-  color: var(--tm-muted);
+  color: var(--tm-m
+uted);
 }
 
 /* ---------- Lightbox ---------- */
@@ -822,3 +832,42 @@
 
 .lightbox__controls button:hover { background: rgba(94, 234, 212, 0.12); }
 .lightbox__controls button:focus-visible { outline: 2px solid var(--tm-sea-300); outline-offset: 2px; }
+
+
+/* ---------- Итоги поездки ---------- */
+
+.trip-stats .stat__num {
+  font-family: var(--tm-font-mono);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--tm-sea-300);
+}
+
+.trip-stats .stat--sand .stat__num { color: var(--tm-sand-400); }
+
+.trip-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--tm-space-3);
+  margin: 0;
+}
+
+.trip-stats .stat {
+  background: linear-gradient(140deg, var(--tm-surface), rgba(20, 48, 71, 0.4));
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius-m);
+  padding: var(--tm-space-4);
+  text-align: center;
+}
+
+.trip-stats .stat dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tm-faint);
+  margin-top: var(--tm-space-1);
+}
+
+@media (max-width: 640px) {
+  .trip-stats__grid { grid-template-columns: repeat(2, 1fr); }
+}
