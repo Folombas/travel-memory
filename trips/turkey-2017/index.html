@@ -87,27 +87,7 @@
         <section id="diary" aria-labelledby="diary-title">
           <h2 id="diary-title">Из личного дне
 вника</h2>
-
-          <article class="diary-post reveal">
-            <header class="diary-post__head">
-              <span class="diary-post__avatar" aria-hidden="true">G</span>
-              <div>
-                <span class="diary-post__author">Гоша</span>
-                <time class="diary-post__date" datetime="2017-04">весна 2017</time>
-              </div>
-            </header>
-            <blockquote class="diary-post__quote">
-              «За территорией отеля те же самые экскурсии буквально в 2 раза дешевле.
-              Я потратил <mark class="money money--over">50 долларов</mark> на экскурсию у гида,
-              хотя мог потратить <mark class="money money--save">25</mark>, если бы поискал у местных.
-              Зато я ощущаю себя богатым человеком, который сорит деньгами!»
-            </blockquote>
-            <footer class="diary-post__foot">
-              <button class="like" type="button" aria-pressed="false">♥ <span class="like__count">1</span></button>
-              <span class="diary-post__tags">#Турция2017 #урокпутешественника</span>
-            </footer>
-          </article>
-
+          <!-- Diary post: коммит №7 -->
         </section>
 
         <section id="gallery" aria-labelledby="gallery-title">
@@ -127,7 +107,19 @@
     </article>
   </main>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Просмотр медиа"></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр медиа">
+    <div class="lightbox__inner">
+      <div class="lightbox__stage" aria-live="polite"></div>
+      <div class="lightbox__bar">
+        <span class="lightbox__caption"></span>
+        <div class="lightbox__controls">
+          <button type="button" class="lightbox__prev" aria-label="Предыдущее">‹</button>
+          <button type="button" class="lightbox__next" aria-label="Следующее">›</button>
+          <button type="button" class="lightbox__close" aria-label="Закрыть (Esc)">×</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
