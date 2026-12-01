@@ -31,8 +31,7 @@
       <nav class="nav-menu" id="site-nav" aria-label="Основная навигация">
         <a href="../../index.html">Главная</a>
         <a href="../../index.html#trips">Путешествия</a>
-        <a href="https://github.com/Folombas/travel-memory" target="_blank" rel="noopener">GitHub<
-/a>
+        <a href="https://github.com/Folombas/travel-memory" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="site-header__actions">
         <button class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
@@ -56,6 +55,7 @@
             <li>25.04–01.05.2017</li>
           </ul>
         </div>
+        <span class="hero__hint" aria-hidden="true">↓</span>
       </section>
 
       <nav class="chapter-nav" aria-label="Оглавление поездки">
@@ -71,28 +71,213 @@
       <div class="container">
         <section id="flight" aria-labelledby="flight-title">
           <h2 id="flight-title">Перелёт</h2>
-          <!-- Boarding Pass: коммит №3 -->
+          <article class="boarding-pass reveal" aria-label="Посадочный талон TK 3987">
+            <div class="bp__main">
+              <header class="bp__head">
+                <span class="bp__airline">Turkish Airlines</span>
+                <span class="bp__flight">TK 3987</span>
+              </header>
+              <dl class="bp__route">
+                <div class="bp__point">
+                  <dt>Откуда</dt>
+                  <dd><span class="bp__code">VKO</span> Москва Внуково · терминал A</dd>
+                </div>
+                <div class="bp__plane" aria-hidden="true">
+                  <span class="bp__line"></span>
+                  ✈
+                  <span class="bp__line"></span>
+                </div>
+                <div class="bp__point">
+                  <dt>Куда</dt>
+                  <dd><span class="bp__code">AYT</span> Анталья</dd>
+                </div>
+              </dl>
+              <dl class="bp__meta">
+                <div><dt>Дата</dt><dd>25.04.2017</dd></div>
+                <div><dt>Вылет</dt><dd>13:20</dd></div>
+                <div><dt>Прилёт</dt><dd>16:10</dd></div>
+                <div><dt>Длительность</dt><dd>≈ 2 ч 50 мин</dd></div>
+                <div><dt>Класс</dt><dd>Economy</dd></div>
+                <div><dt>Гейт</dt><dd>A</dd></div>
+              </dl>
+            </div>
+            <div class="bp__stub" aria-hidden="true">
+              <span class="bp__barcode"></span>
+              <span class="bp__stub-label">BOARDING PASS</span>
+            </div>
+          </article>
         </section>
 
         <section id="tour" aria-labelledby="tour-title">
           <h2 id="tour-title">Тур и отель</h2>
-          <!-- Tour card: коммит №4 -->
+          <aside class="tour-card reveal" aria-label="Детали тура и отеля">
+            <span class="tour-card__badge">🌅 Первая зарубежная поездка</span>
+            <p class="tour-card__price" data-price="18571.48"><span class="tour-card__price-value">18 571,48</span><span class="tour-card__price-cur">₽</span></p>
+            <h3 class="tour-card__hotel">
+              Larissa Phaselis Princess Hotel
+              <span class="tour-card__stars" role="img" aria-label="5 звёзд">
+                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1.5 12.6 7l6 .6-4.5 4 1.3 5.9L10 14.4 4.6 17.5 5.9 11.6 1.4 7.6l6-.6z"/></svg>
+                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1.5 12.6 7l6 .6-4.5 4 1.3 5.9L10 14.4 4.6 17.5 5.9 11.6 1.4 7.6l6-.6z"/></svg>
+                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1.5 12.6 7l6 .6-4.5 4 1.3 5.9L10 14.4 4.6 17.5 5.9 11.6 1.4 7.6l6-.6z"/></svg>
+                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1.5 12.6 7l6 .6-4.5 4 1.3 5.9L10 14.4 4.6 17.5 5.9 11.6 1.4 7.6l6-.6z"/></svg>
+                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1.5 12.6 7l6 .6-4.5 4 1.3 5.9L10 14.4 4.6 17.5 5.9 11.6 1.4 7.6l6-.6z"/></svg>
+              </span>
+            </h3>
+            <p class="tour-card__location">📍 Текирова, регион Кемер, Анталья</p>
+            <dl class="tour-card__facts">
+              <div><dt>Даты</dt><dd>25 апреля — 1 мая 2017</dd></div>
+              <div><dt>Ночей</dt><dd>6</dd></div>
+              <div><dt>Питание</dt><dd><span class="chip chip--ok">All Inclusive</span></dd></div>
+              <div><dt>Оператор</dt><dd>Coral Travel</dd></div>
+            </dl>
+          </aside>
         </section>
 
         <section id="adventures" aria-labelledby="adv-title">
           <h2 id="adv-title">Приключения</h2>
-          <!-- Timeline: коммиты №5–6 -->
+          <ol class="timeline" aria-label="Хронология приключений">
+            <li class="timeline__item reveal" data-tag="mountains" style="--tag-color: var(--tm-sea-300)">
+              <button class="timeline__head" type="button" aria-expanded="false" aria-controls="tl-1">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <span class="timeline__title">Текирова → гора Чалыш</span>
+                <span class="timeline__tag">Горы · пешком</span>
+              </button>
+              <div class="timeline__body" id="tl-1" role="region" hidden>
+                <p>Пешая прогулка от отеля к горе Чалыш: сосны, солёный ветер и первый вид на Средиземное море сверху. Залез на гору полностью пешком — и это было лучшее решение дня.</p>
+              </div>
+            </li>
+
+            <li class="timeline__item reveal" data-tag="mountains" style="--tag-color: var(--tm-sky)">
+              <button class="timeline__head" type="button" aria-expanded="false" aria-controls="tl-2">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <span class="timeline__title">Гора Тахталы</span>
+                <span class="timeline__badge">2365 м</span>
+                <span class="timeline__tag">Горы · подъёмник</span>
+              </button>
+              <div class="timeline__body" id="tl-2" role="region" hidden>
+                <div class="altitude-scale" aria-hidden="true"></div>
+                <p>Подъём на фуникулёре Олимпос-Тахталы: 2365 метров над уровнем моря. Внизу — море и пляжи, наверху — снег и облака под ногами.</p>
+              </div>
+            </li>
+
+            <li class="timeline__item reveal" data-tag="city" style="--tag-color: var(--tm-sand-400)">
+              <button class="timeline__head" type="button" aria-expanded="false" aria-controls="tl-3">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <span class="timeline__title">Маршрутка в Кемер и обратно</span>
+                <span class="timeline__tag">Город</span>
+              </button>
+              <div class="timeline__body" id="tl-3" role="region" hidden>
+                <p>Локальный колорит: долмуш, водители-асы, базар в Кемере и обратная дорога с полными пакетами гранатов. Дешевле любой экскурсии и в сто раз колоритнее.</p>
+              </div>
+            </li>
+
+            <li class="timeline__item reveal timeline__item--main" data-tag="sea" style="--tag-color: var(--tm-magenta)">
+              <button class="timeline__head" type="button" aria-expanded="false" aria-controls="tl-4">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <span class="timeline__title">Морская экскурсия на яхте: Демре — Мира — Кекова</span>
+                <span class="timeline__badge">соль поездки</span>
+                <span class="timeline__tag">Море</span>
+              </button>
+              <div class="timeline__body" id="tl-4" role="region" hidden>
+                <ul class="substeps">
+                  <li>🏛 Древний храм Святителя Николая Чудотворца в Демре (город Мира)</li>
+                  <li>🌊 Плавание вдоль острова Кекова — древний ликийский город, ушедший под воду: сквозь бирюзовую воду видны затонувшие стены и ступени</li>
+                  <li>🎶 Купание в бухте, музыка Таркана на яхте и танцы до темна</li>
+                  <li>🇬🇷 Проплывали недалеко от греческого Родоса — до него было рукой подать</li>
+                  <li>⚓ Остановка в городке Финике</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="timeline__item reveal timeline__item--speedrun" data-tag="city" style="--tag-color: var(--tm-coral)">
+              <button class="timeline__head" type="button" aria-expanded="false" aria-controls="tl-5">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <span class="timeline__title">Последний день — спидран</span>
+                <span class="timeline__tag">Город</span>
+              </button>
+              <div class="timeline__body" id="tl-5" role="region" hidden>
+                <p class="speedrun">
+                  🐠 Океанариум в Анталье <span class="speedrun__arrow">→</span>
+                  🏨 возврат в отель <span class="speedrun__arrow">→</span>
+                  🧳 сборы <span class="speedrun__arrow">→</span>
+                  ✈️ снова в аэропорт Антальи
+                </p>
+                <p>Классика последнего дня: засчитан как отдельное приключение.</p>
+              </div>
+            </li>
+          </ol>
         </section>
 
         <section id="diary" aria-labelledby="diary-title">
-          <h2 id="diary-title">Из личного дне
-вника</h2>
-          <!-- Diary post: коммит №7 -->
+          <h2 id="diary-title">Из личного дневника</h2>
+          <article class="diary-post reveal">
+            <header class="diary-post__head">
+              <span class="diary-post__avatar" aria-hidden="true">G</span>
+              <div>
+                <span class="diary-post__author">Гоша</span>
+                <time class="diary-post__date" datetime="2017-04">весна 2017</time>
+              </div>
+            </header>
+            <blockquote class="diary-post__quote">
+              «За территорией отеля те же самые экскурсии буквально в 2 раза дешевле.
+              Я потратил <mark class="money money--over">50 долларов</mark> на экскурсию у гида,
+              хотя мог потратить <mark class="money money--save">25</mark>, если бы поискал у местных.
+              Зато я ощущаю себя богатым человеком, который сорит деньгами!»
+            </blockquote>
+            <footer class="diary-post__foot">
+              <button class="like" type="button" aria-pressed="false">♥ <span class="like__count">1</span></button>
+              <span class="diary-post__tags">#Турция2017 #урокпутешественника</span>
+            </footer>
+          </article>
         </section>
 
         <section id="gallery" aria-labelledby="gallery-title">
           <h2 id="gallery-title">Фото и видео</h2>
-          <!-- Gallery + lightbox: коммит №8 -->
+          <ul class="gallery">
+            <li><figure class="gallery__item reveal">
+              <button class="gallery__media" type="button" data-type="photo" data-caption="Тахталы, 2365 м — облака под ногами" aria-label="Открыть фото: Тахталы, вершина">
+                <img src="../../assets/images/turkey/tahtali.jpg" alt="Тахталы, вершина 2365 м" loading="lazy">
+              </button>
+              <figcaption>Тахталы, 2365 м — облака под ногами</figcaption>
+            </figure></li>
+            <li><figure class="gallery__item reveal">
+              <button class="gallery__media" type="button" data-type="photo" data-caption="Яхта Демре — Мира — Кекова" aria-label="Открыть фото: Яхта у Кековой">
+                <img src="../../assets/images/turkey/yacht.jpg" alt="Яхта у берегов Кековы" loading="lazy">
+              </button>
+              <figcaption>Яхта Демре — Мира — Кекова</figcaption>
+            </figure></li>
+            <li><figure class="gallery__item reveal">
+              <button class="gallery__media" type="button" data-type="photo" data-caption="Купание в Средиземном море" aria-label="Открыть фото: Купание в море">
+                <img src="../../assets/images/turkey/more.jpg" alt="Купание в Средиземном море" loading="lazy">
+              </button>
+              <figcaption>Купание в Средиземном море</figcaption>
+            </figure></li>
+            <li><figure class="gallery__item reveal">
+              <button class="gallery__media" type="button" data-type="photo" data-caption="Коктейль у бассейна отеля" aria-label="Открыть фото: Коктейль у бассейна">
+                <img src="../../assets/images/turkey/cocktail.jpg" alt="Коктейль у бассейна отеля" loading="lazy">
+              </button>
+              <figcaption>Коктейль у бассейна отеля</figcaption>
+            </figure></li>
+            <li><figure class="gallery__item reveal">
+              <button class="gallery__media" type="button" data-type="photo" data-caption="Прогулка по Текирова" aria-label="Открыть фото: Текирова">
+                <img src="../../assets/images/turkey/tekirova.jpg" alt="Прогулка по Текирова, турецкий флаг" loading="lazy">
+              </button>
+              <figcaption>Прогулка по Текирова</figcaption>
+            </figure></li>
+            <li><figure class="gallery__item reveal">
+              <button class="gallery__media" type="button" data-type="photo" data-caption="Городок Финике" aria-label="Открыть фото: Финике">
+                <img src="../../assets/images/turkey/finike.jpg" alt="Знак Финике на берегу моря" loading="lazy">
+              </button>
+              <figcaption>Городок Финике</figcaption>
+            </figure></li>
+            <li><figure class="gallery__item reveal">
+              <button class="gallery__media" type="button" data-type="video" data-caption="Ролик хранится в альбоме ВК" style="--ph-a:#f472b6; --ph-b:#06131f" aria-label="Открыть видео: танцы под Таркана">
+                <span class="gallery__ph" aria-hidden="true">▶</span>
+                <span class="gallery__badge">▶ ВК-видео</span>
+              </button>
+              <figcaption>Видео из ВК: танцы под Таркана</figcaption>
+            </figure></li>
+          </ul>
         </section>
 
         <aside class="trip-stats reveal" aria-label="Итоги поездки">
@@ -114,7 +299,19 @@
     </article>
   </main>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Просмотр медиа"></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр медиа">
+    <div class="lightbox__inner">
+      <div class="lightbox__stage" aria-live="polite"></div>
+      <div class="lightbox__bar">
+        <span class="lightbox__caption"></span>
+        <div class="lightbox__controls">
+          <button type="button" class="lightbox__prev" aria-label="Предыдущее">‹</button>
+          <button type="button" class="lightbox__next" aria-label="Следующее">›</button>
+          <button type="button" class="lightbox__close" aria-label="Закрыть (Esc)">×</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
