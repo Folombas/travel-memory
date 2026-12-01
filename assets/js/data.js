@@ -26,6 +26,7 @@ window.TRAVEL_DATA = {
         { src: 'assets/images/turkey/yacht.jpg', alt: 'Яхта у берегов Кековы' },
         { src: 'assets/images/turkey/more.jpg', alt: 'Купание в Средиземном море' },
         { src: 'assets/images/turkey/cocktail.jpg', alt: 'Коктейль у бассейна отеля' },
+        { src: 'assets/images/turkey/cocktail-2.jpg', alt: 'Коктейль у бассейна, вид на горы' },
         { src: 'assets/images/turkey/tekirova.jpg', alt: 'Прогулка по Текирова' },
         { src: 'assets/images/turkey/finike.jpg', alt: 'Знак Финике на берегу моря' }
       ],
@@ -46,7 +47,8 @@ window.TRAVEL_DATA = {
       cities: ['Пунта-Кана'],
       stopover
 s: [],
-      accent: '#22d3ee',
+      accent: '#2
+2d3ee',
       cover: 'assets/images/covers/dominican-2017.svg',
       gallery: [
         { src: 'assets/images/gallery/dominican-2017-1.svg', alt: 'Белый пляж Пунта-Каны' },
@@ -80,7 +82,8 @@ s: [],
       highlights: ['Крепость Котора', 'Пляжи Ксамлиля', 'Калемегдан на закате'],
       tags: ['roadtrip', 'nature', 'culture'],
       sta
-ts: { days: 18, cities: 3, photos: 1200 }
+ts: { days: 18, cities:
+ 3, photos: 1200 }
     },
     {
       id: 'thailand-2018',
@@ -124,7 +127,8 @@ ts: { days: 18, cities: 3, photos: 1200 }
         { src: 'assets/images/gallery/philippines-2019-3.svg', alt: 'Рифы и рыбки' }
       ],
       story: 'Летел через Гуанчжоу, а попал будто на край света: известковые скалы, бирюзовые лагуны и лодк
-и-банки. Островные переправы, дешёвые джипни и лучшие манго в жизни. Филиппины — это про дорогу: добираться долго, но каждый километр окупается видом из окна.',
+и-банки. Островные пер
+еправы, дешёвые джипни и лучшие манго в жизни. Филиппины — это про дорогу: добираться долго, но каждый километр окупается видом из окна.',
       highlights: ['Лагунный тур в Эль-Нидо', 'Водопад Кавасан', 'Плавание с черепахами'],
       tags: ['islands', 'nature', 'adventure'],
       stats: { days: 15, cities: 2, photos: 1100 }
@@ -168,7 +172,8 @@ ts: { days: 18, cities: 3, photos: 1200 }
       gallery: [
         { src: 'assets/images/gallery/spain-2020-1.svg', alt: 'Саграда Фамилия' },
 
-  { src: 'assets/images/gallery/spain-2020-2.svg', alt: 'Парк Гуэля' },
+  { src: 'assets/images/gal
+lery/spain-2020-2.svg', alt: 'Парк Гуэля' },
         { src: 'assets/images/gallery/spain-2020-3.svg', alt: 'Улицы Мадрида' }
       ],
       story: 'Последняя большая поездка перед пандемийной паузой: Гауди, хамон и весеннее солнце. Барселона показала, как город может быть архитектурой, а Мадрид — как ночь может быть искусством. Ценю это путешествие вдвойне: тогда ещё никто не знал, как долго закроются границы.',
