@@ -50,7 +50,8 @@ window.TM = window.TM || {};
     var inner = utils.el('div', 'container trip-hero__inner');
     inner.appendChild(utils.el('span', 'date-badge', trip.dateLabel));
     inner.appendChild(utils.el('h1', 'trip-hero__title', trip.flag + ' ' + trip.country));
-    inner.appendChild(utils.el('p', 'trip-hero__subtitle', trip.subtitle));
+    inner.a
+ppendChild(utils.el('p', 'trip-hero__subtitle', trip.subtitle));
     inner.appendChild(utils.el('p', 'trip-hero__cities', trip.cities.join(' · ')));
     trip.stopovers.forEach(function (s) {
       inner.appendChild(utils.el('span', 'stopover-badge', '✈️ Стоповер: ' + s.city + ' ' + s.flag));
@@ -103,7 +104,8 @@ window.TM = window.TM || {};
 
   /* ---------- Галерея + лайтбокс ---------- */
 
-  function renderGallery(root, trip) {
+  function rende
+rGallery(root, trip) {
     var section = utils.el('section', 'trip-section reveal');
     section.appendChild(utils.el('h2', null, '🖼 Галерея'));
     var grid = utils.el('div', 'gallery-grid');
@@ -161,7 +163,8 @@ window.TM = window.TM || {};
     btnNext.addEventListener('click', function () { show(current + 1); });
     btnClose.addEventListener('click', close);
 
-    dialog.addEventListener('keydown', function (e) {
+    dialog.addEventListener('keydow
+n', function (e) {
       if (!dialog.open) return;
       if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
@@ -218,6 +221,15 @@ window.TM = window.TM || {};
     renderHighlightsAndStats(root, trip);
     renderGallery(root, trip);
     renderNav(root, trip);
+
+    if (trip.longread) {
+      var banner = utils.el('a', 'longread-banner glass reveal');
+      banner.href = trip.longread;
+      banner.appendChild(utils.el('span', 'longread-banner__kicker', '📖 Лонгрид'));
+      banner.appendChild(utils.el('span', 'longread-banner__title', 'Турция, весна 2017 — интерактивный дневник поездки'));
+      root.appendChild(banner);
+    }
+
     utils.observeReveals();
   }
 
