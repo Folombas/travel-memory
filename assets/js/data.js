@@ -1,3 +1,6 @@
+// Travel Memory — данные сайта. Редактируется вручную, представление только читает.
+// Работает на file://: никаких fetch, обычный глобальный объект.
+
 window.TRAVEL_DATA = {
   author: {
     name: 'Гоша',
@@ -9,7 +12,6 @@ window.TRAVEL_DATA = {
   trips: [
     {
       id: 'turkey-2017',
-      longread: 'trips/turkey-2017/',
       country: 'Турция',
       flag: '🇹🇷',
       subtitle: 'Первое дыхание весны',
@@ -21,6 +23,7 @@ window.TRAVEL_DATA = {
       stopovers: [],
       accent: '#f59e0b',
       cover: 'assets/images/covers/turkey-2017.svg',
+    longread: "trips/turkey-2017/index.html",
       gallery: [
         { src: 'assets/images/gallery/turkey-2017-1.svg', alt: 'Стамбул на рассвете' },
         { src: 'assets/images/gallery/turkey-2017-2.svg', alt: 'Шары над Каппадокией' },
@@ -42,8 +45,7 @@ window.TRAVEL_DATA = {
       sortKey: '2017-07',
       cities: ['Пунта-Кана'],
       stopovers: [],
-      accent: '#2
-2d3ee',
+      accent: '#22d3ee',
       cover: 'assets/images/covers/dominican-2017.svg',
       gallery: [
         { src: 'assets/images/gallery/dominican-2017-1.svg', alt: 'Белый пляж Пунта-Каны' },
@@ -76,8 +78,7 @@ window.TRAVEL_DATA = {
       story: 'Самый насыщенный роуд-трип: три страны, горы, фьорды и Адриатика за один отпуск. Котор с его крепостью и котами, бирюзовая вода албанской ривьеры и ночная энергия Белграда — каждый день был контрастным. Балканы научили меня, что самое вкусное путешествие — то, где план меняется по ходу.',
       highlights: ['Крепость Котора', 'Пляжи Ксамлиля', 'Калемегдан на закате'],
       tags: ['roadtrip', 'nature', 'culture'],
-      stats: { days: 18, cities: 
-3, photos: 1200 }
+      stats: { days: 18, cities: 3, photos: 1200 }
     },
     {
       id: 'thailand-2018',
@@ -120,8 +121,7 @@ window.TRAVEL_DATA = {
         { src: 'assets/images/gallery/philippines-2019-2.svg', alt: 'Джипни в Себу' },
         { src: 'assets/images/gallery/philippines-2019-3.svg', alt: 'Рифы и рыбки' }
       ],
-      story: 'Летел через Гуанчжоу, а попал будто на край света: известковые скалы, бирюзовые лагуны и лодки-банки. Островные переп
-равы, дешёвые джипни и лучшие манго в жизни. Филиппины — это про дорогу: добираться долго, но каждый километр окупается видом из окна.',
+      story: 'Летел через Гуанчжоу, а попал будто на край света: известковые скалы, бирюзовые лагуны и лодки-банки. Островные переправы, дешёвые джипни и лучшие манго в жизни. Филиппины — это про дорогу: добираться долго, но каждый километр окупается видом из окна.',
       highlights: ['Лагунный тур в Эль-Нидо', 'Водопад Кавасан', 'Плавание с черепахами'],
       tags: ['islands', 'nature', 'adventure'],
       stats: { days: 15, cities: 2, photos: 1100 }
@@ -164,8 +164,7 @@ window.TRAVEL_DATA = {
       cover: 'assets/images/covers/spain-2020.svg',
       gallery: [
         { src: 'assets/images/gallery/spain-2020-1.svg', alt: 'Саграда Фамилия' },
-        { src: 'assets/images/
-gallery/spain-2020-2.svg', alt: 'Парк Гуэля' },
+        { src: 'assets/images/gallery/spain-2020-2.svg', alt: 'Парк Гуэля' },
         { src: 'assets/images/gallery/spain-2020-3.svg', alt: 'Улицы Мадрида' }
       ],
       story: 'Последняя большая поездка перед пандемийной паузой: Гауди, хамон и весеннее солнце. Барселона показала, как город может быть архитектурой, а Мадрид — как ночь может быть искусством. Ценю это путешествие вдвойне: тогда ещё никто не знал, как долго закроются границы.',
