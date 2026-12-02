@@ -1,65 +1,98 @@
-<!DOCTYPE html>
 <html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Travel Memory — дневник семи путешествий Гоши: Турция, Доминикана, Балканы, Таиланд, Филиппины, Вьетнам, Испания.">
-  <meta name="theme-color" content="#050e1d">
-  <meta property="og:title" content="Travel Memory — дневник путешествий">
-  <meta property="og:description" content="Семь путешествий, 11 стран, 4 года дорог. Личный тревел-дневник.">
+  <title>Travel Memory · хроники путешествий</title>
+  <meta name="description" content="Премиальный travel-дневник: Турция, Доминикана, Балканы, Таиланд, Филиппины, Вьетнам и Испания.">
+  <meta name="theme-color" content="#041520">
+  <meta property="og:title" content="Travel Memory">
+  <meta property="og:description" content="Семь путешествий, оформленных как интерактивный дневник.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
-  <title>Travel Memory — дневник путешествий</title>
   <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/animations.css">
   <script defer src="assets/js/data.js"></script>
-  <script defer src="assets/js/utils.js"></script>
-  <script defer src="assets/js/components.js"></script>
-  <script defer src="assets/js/home.js"></script>
-  <script defer src="assets/js/trip.js"></script>
   <script defer src="assets/js/main.js"></script>
 </head>
 <body data-page="home">
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="logo" href="index.html">TM ✈️</a>
-      <nav class="nav-menu" id="site-nav" aria-label="Основная навигация">
-        <a href="index.html">Главная</a>
-        <a href="index.html#trips">Путешествия</a>
-        <a href="https://github.com/Folombas/travel-memory" target="_blank" rel="noopener">GitHub</a>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <header class="site-header glass">
+    <div class="wrap site-header__row">
+      <a class="brand" href="#top">TM <span aria-hidden="true">✈️</span></a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#chapters" data-nav="chapters">Главы</a>
+        <a href="#about" data-nav="about">Об авторе</a>
+        <a class="nav-cta" href="trips/turkey-2017.html">Турция 2017</a>
       </nav>
-      <div class="site-header__actions">
-        <button class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
-        <button class="nav-burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">☰</button>
-      </div>
     </div>
   </header>
 
-  <main>
-    <section id="hero" class="container" aria-label="О проекте">
-      <h1 class="hero-title text-gradient">Travel Memory</h1>
-      <p class="hero-sub">От курьерских маршрутов — к маршрутам по планете. Хроники семи путешествий, четыре года дорог и сотни фотографий.</p>
-      <div class="hero-stats" aria-label="Статистика путешествий"></div>
-      <a class="btn btn--primary" href="#trips">К картам путешествий ↓</a>
+  <main id="main">
+    <section class="hero wrap" id="top" data-section="top">
+      <p class="kicker reveal">Travel Memory · 2017–2020</p>
+      <h1 class="reveal">Путешествия, которые стали<br>частью кода жизни</h1>
+      <p class="lead reveal">Семь глав: от первого загранштампа в Турции до весенней Испании. Интерактивный дневник с билетами, маршрутами и личными заметками.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="trips/turkey-2017.html">Открыть первую главу</a>
+        <a class="btn btn-ghost" href="#chapters">Все путешествия</a>
+      </div>
+      <dl class="stats reveal" aria-label="Статистика путешествий">
+        <div><dt>Путешествий</dt><dd data-count="7">0</dd></div>
+        <div><dt>Стран</dt><dd data-count="11">0</dd></div>
+        <div><dt>Года</dt><dd data-count="4">0</dd></div>
+        <div><dt>Континента</dt><dd data-count="3">0</dd></div>
+      </dl>
     </section>
 
-    <section id="trips" class="container section" aria-label="Все путешествия">
-      <h2 class="section-title">🧳 Путешествия</h2>
-      <div class="trip-grid"></div>
+    <section class="wrap section" id="chapters" data-section="chapters">
+      <div class="section-head reveal">
+        <p class="kicker">Архив глав</p>
+        <h2>Хронология поездок</h2>
+        <p class="lead">Фильтр по годам работает сразу. Турция открывается как полный лонгрид, остальные главы — как маршрутные карточки.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Фильтр по годам">
+        <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button class="chip" type="button" data-filter="2017" aria-pressed="false">2017</button>
+        <button class="chip" type="button" data-filter="2018" aria-pressed="false">2018</button>
+        <button class="chip" type="button" data-filter="2019" aria-pressed="false">2019</button>
+        <button class="chip" type="button" data-filter="2020" aria-pressed="false">2020</button>
+      </div>
+      <div class="trip-grid" id="trip-grid" aria-live="polite"></div>
+      <noscript><p class="lead">Для интерактивного архива включите JavaScript. Полный лонгрид Турции доступен по ссылке выше.</p></noscript>
     </section>
 
-    <section id="timeline" class="container section" aria-label="Хронология путешествий">
-      <h2 class="section-title">📜 Хронология</h2>
-      <div class="timeline"></div>
+    <section class="wrap section" id="about" data-section="about">
+      <div class="about-card glass reveal">
+        <div class="avatar" aria-hidden="true">G</div>
+        <div>
+          <p class="kicker">Об авторе</p>
+          <h2>Гоша</h2>
+          <p class="lead">Traveler & Future AI Engineer. Этот сайт — не просто архив фото, а попытка сохранить маршруты, эмоции и уроки дороги в том же виде, в каком они ощущались тогда.</p>
+          <p class="about-note">Первая глава — Турция, весна 2017. Именно там появился штамп «первый загран» и понимание, что мир можно читать как исходный код.</p>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <span>Гоша · 2017–2020 на дорогах</span>
-      <a href="https://github.com/Folombas" target="_blank" rel="noopener">GitHub</a>
+    <div class="wrap">
+      <p>Travel Memory · Гоша · 2017–2020 · GitHub Pages</p>
     </div>
   </footer>
+
+  <dialog id="trip-dialog" class="trip-dialog" aria-labelledby="trip-dialog-title">
+    <div class="trip-dialog__inner">
+      <button class="icon-btn trip-dialog__close" type="button" data-close aria-label="Закрыть">×</button>
+      <img id="trip-dialog-cover" class="trip-dialog__cover" src="" alt="">
+      <div class="trip-dialog__body">
+        <p class="kicker" id="trip-dialog-date"></p>
+        <h3 id="trip-dialog-title"></h3>
+        <p class="lead" id="trip-dialog-story"></p>
+        <dl class="fact-list" id="trip-dialog-facts"></dl>
+        <div class="tag-row" id="trip-dialog-tags"></div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
