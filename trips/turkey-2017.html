@@ -380,7 +380,44 @@
         </ol>
       </section>
 
-      <section class="lr-section" id="diary" data-section="diary" aria-labelledby="diary-title">
+      
+<section class="lr-section" id="savings" aria-labelledby="savings-title">
+<h2 id="savings-title" class="reveal"><span aria-hidden="true">💰</span> Калькулятор экономии</h2>
+<div class="savings-calc glass reveal">
+  <p class="body-lg">Сколько я мог бы сэкономить, если бы искал экскурсии сам?</p>
+  <div class="savings-calc__inputs">
+    <label>
+      Цена у гида ($):
+      <input type="number" id="guidePrice" value="50" min="0" step="1">
+    </label>
+    <label>
+      Цена у местных ($):
+      <input type="number" id="localPrice" value="25" min="0" step="1">
+    </label>
+    <label>
+      Количество экскурсий:
+      <input type="number" id="tripCount" value="1" min="1" step="1">
+    </label>
+  </div>
+  <div class="savings-calc__result">
+    <div class="savings-calc__row">
+      <span>Потратил:</span>
+      <strong id="spentAmount">$50</strong>
+    </div>
+    <div class="savings-calc__row">
+      <span>Мог потратить:</span>
+      <strong id="couldSpend">$25</strong>
+    </div>
+    <div class="savings-calc__row savings-calc__row--highlight">
+      <span>Экономия:</span>
+      <strong id="savingsAmount">$25</strong>
+    </div>
+  </div>
+  <p class="savings-calc__note">💡 Зато я ощущал себя богатым человеком, который сорит деньгами!</p>
+</div>
+</section>
+
+<section class="lr-section" id="diary" data-section="diary" aria-labelledby="diary-title">
         <h2 id="diary-title" class="reveal"><span aria-hidden="true">📖</span> Из личного дневника</h2>
         <figure class="diary-card glass reveal"><blockquote>«За территорией отеля те же самые экскурсии буквально в 2 раза дешевле. Я потратил 50 долларов на экскурсию у гида, хотя мог потратить 25, если бы поискал у местных. Зато я ощущаю себя богатым человеком, который сорит деньгами!»</blockquote>
           <blockquote>
