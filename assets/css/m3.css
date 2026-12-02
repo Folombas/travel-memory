@@ -156,3 +156,49 @@ h1,h2,h3,.display{font-family:var(--md-ref-typeface-brand);letter-spacing:-.025e
 @media (min-width:640px){.m3-navbar{display:none}}
 html{color-scheme:dark light}
 [data-theme="light"]{color-scheme:light}
+
+/* Route Map */
+.route-map{position:relative;padding:1rem}
+.route-map__svg{width:100%;height:auto;max-height:500px}
+.route-map .route-point{cursor:pointer;transition:transform 0.3s}
+.route-map .route-point:hover{transform:scale(1.2)}
+.route-map__tooltip{position:absolute;padding:0.8rem 1.2rem;background:var(--md-sys-color-surface-container-high);border:1px solid var(--md-sys-color-outline-variant);border-radius:var(--md-sys-shape-corner-m);color:var(--md-sys-color-on-surface);font-size:0.9rem;pointer-events:none;opacity:0;transition:opacity 0.3s;max-width:250px;z-index:10;box-shadow:var(--md-sys-elevation-3)}
+.route-map__tooltip.is-visible{opacity:1}
+
+/* Weather Cards */
+.weather-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-top:1rem}
+.weather-card{padding:1.2rem;text-align:center;border-radius:var(--md-sys-shape-corner-l);transition:transform 0.3s,box-shadow 0.3s}
+.weather-card:hover{transform:translateY(-6px);box-shadow:var(--md-sys-elevation-4)}
+.weather-card__date{font-family:var(--md-ref-typeface-brand);font-size:1.1rem;font-weight:700;color:var(--md-sys-color-primary);margin-bottom:0.5rem}
+.weather-card__icon{font-size:2.5rem;margin:0.5rem 0}
+.weather-card__temp{font-size:1.8rem;font-weight:800;color:var(--md-sys-color-on-surface)}
+.weather-card__desc{font-size:0.85rem;color:var(--md-sys-color-on-surface-variant);margin-top:0.3rem}
+
+/* Savings Calculator */
+.savings-calc{padding:1.6rem;border-radius:var(--md-sys-shape-corner-l)}
+.savings-calc__inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.2rem 0}
+.savings-calc__inputs label{display:flex;flex-direction:column;gap:0.4rem;font-size:0.9rem;color:var(--md-sys-color-on-surface-variant)}
+.savings-calc__inputs input{padding:0.7rem 1rem;border:1.5px solid var(--md-sys-color-outline);border-radius:var(--md-sys-shape-corner-s);background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);font-size:1rem;transition:border-color 0.3s}
+.savings-calc__inputs input:focus{outline:none;border-color:var(--md-sys-color-primary)}
+.savings-calc__result{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--md-sys-color-outline-variant)}
+.savings-calc__row{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0}
+.savings-calc__row--highlight{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);padding:0.8rem 1rem;border-radius:var(--md-sys-shape-corner-m);margin-top:0.5rem}
+.savings-calc__row strong{font-size:1.3rem;font-family:var(--md-ref-typeface-brand)}
+.savings-calc__note{margin-top:1rem;font-style:italic;color:var(--md-sys-color-on-surface-variant);font-size:0.95rem}
+
+/* Playlist */
+.playlist{padding:1.6rem;border-radius:var(--md-sys-shape-corner-l)}
+.playlist__tracks{list-style:none;margin:1rem 0}
+.playlist__track{display:flex;align-items:center;gap:1rem;padding:0.8rem 1rem;border-radius:var(--md-sys-shape-corner-m);transition:background 0.3s;cursor:pointer}
+.playlist__track:hover{background:var(--md-sys-color-surface-container)}
+.playlist__track-num{font-family:var(--md-ref-typeface-brand);font-size:1.1rem;color:var(--md-sys-color-primary);font-weight:700;width:30px}
+.playlist__track-info{flex:1;display:flex;flex-direction:column}
+.playlist__track-info strong{font-size:1rem;color:var(--md-sys-color-on-surface)}
+.playlist__track-info span{font-size:0.85rem;color:var(--md-sys-color-on-surface-variant)}
+.playlist__track-duration{font-family:var(--md-ref-typeface-brand);color:var(--md-sys-color-on-surface-variant);font-size:0.9rem}
+.playlist__note{margin-top:1rem;padding:1rem;background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);border-radius:var(--md-sys-shape-corner-m);font-size:0.95rem}
+
+@media (max-width:639px){
+  .weather-grid{grid-template-columns:repeat(2,1fr)}
+  .savings-calc__inputs{grid-template-columns:1fr}
+}
