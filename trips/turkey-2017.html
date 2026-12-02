@@ -104,6 +104,57 @@
 <span class="chip chip-sand">🛂 Первый загранштамп</span>
 </div>
 </div>
+
+<section class="lr-section" id="route-map" aria-labelledby="map-title">
+<h2 id="map-title" class="reveal"><span aria-hidden="true">🗺️</span> Карта маршрута</h2>
+<p class="body-lg reveal">Кликай по точкам — увидишь название локации и описание.</p>
+<div class="route-map glass reveal" id="routeMap">
+<svg viewBox="0 0 800 500" class="route-map__svg">
+<defs>
+<radialGradient id="seaGrad"><stop offset="0%" stop-color="#0a3a57"/><stop offset="100%" stop-color="#041520"/></radialGradient>
+</defs>
+<rect width="800" height="500" fill="url(#seaGrad)"/>
+<path d="M 150 150 Q 250 100 400 130 T 650 170 Q 700 200 670 270 T 600 330 Q 550 350 500 330 T 400 300 Q 330 290 270 310 T 170 270 Q 130 230 150 150 Z" 
+      fill="#0e1c28" stroke="#2dd4bf" stroke-width="2" opacity="0.8"/>
+<ellipse cx="450" cy="400" rx="280" ry="50" fill="#062a40" opacity="0.6"/>
+<g class="route-point" data-name="Москва (Внуково)" data-desc="Вылет 25 апреля в 13:20">
+  <circle cx="100" cy="80" r="10" fill="#e6c690" stroke="#041520" stroke-width="2"/>
+  <text x="100" y="60" text-anchor="middle" fill="#eef7f7" font-size="11" font-weight="700">✈ VKO</text>
+</g>
+<g class="route-point" data-name="Анталья" data-desc="Прилёт в 16:10, трансфер в Текирову">
+  <circle cx="620" cy="240" r="10" fill="#e6c690" stroke="#041520" stroke-width="2"/>
+  <text x="620" y="225" text-anchor="middle" fill="#eef7f7" font-size="11" font-weight="700">✈ AYT</text>
+</g>
+<g class="route-point" data-name="Текирова (отель)" data-desc="Larissa Phaselis Princess 5★, база поездки">
+  <circle cx="560" cy="270" r="12" fill="#5fd9c6" stroke="#041520" stroke-width="2"/>
+  <text x="560" y="295" text-anchor="middle" fill="#eef7f7" font-size="11" font-weight="700">🏨 Отель</text>
+</g>
+<g class="route-point" data-name="Гора Тахталы" data-desc="2365 м, подъём на фуникулёре">
+  <circle cx="520" cy="250" r="8" fill="#e6c690" stroke="#041520" stroke-width="2"/>
+  <text x="520" y="235" text-anchor="middle" fill="#eef7f7" font-size="11" font-weight="700">⛰️ Тахталы</text>
+</g>
+<g class="route-point" data-name="Демре" data-desc="Храм Святителя Николая Чудотворца">
+  <circle cx="460" cy="300" r="8" fill="#e6c690" stroke="#041520" stroke-width="2"/>
+  <text x="460" y="285" text-anchor="middle" fill="#eef7f7" font-size="11" font-weight="700">⛪ Демре</text>
+</g>
+<g class="route-point" data-name="Кекова" data-desc="Затонувший ликийский город, яхта">
+  <circle cx="480" cy="320" r="8" fill="#e6c690" stroke="#041520" stroke-width="2"/>
+  <text x="480" y="335" text-anchor="middle" fill="#eef7f7" font-size="11" font-weight="700">🏝️ Кекова</text>
+</g>
+<g class="route-point" data-name="Финике" data-desc="Городок состоятельных европейцев">
+  <circle cx="420" cy="310" r="8" fill="#e6c690" stroke="#041520" stroke-width="2"/>
+  <text x="420" y="325" text-anchor="middle" fill="#eef7f7" font-size="11" font-weight="700">🏘️ Финике</text>
+</g>
+<path d="M 100 80 Q 350 120 620 240" stroke="#5fd9c6" stroke-width="2" fill="none" stroke-dasharray="5,5" opacity="0.6"/>
+<path d="M 620 240 L 560 270" stroke="#5fd9c6" stroke-width="2" fill="none"/>
+<path d="M 560 270 L 460 300" stroke="#5fd9c6" stroke-width="2" fill="none"/>
+<path d="M 460 300 L 480 320" stroke="#5fd9c6" stroke-width="2" fill="none"/>
+<path d="M 480 320 L 420 310" stroke="#5fd9c6" stroke-width="2" fill="none"/>
+</svg>
+<div class="route-map__tooltip" id="mapTooltip"></div>
+</div>
+</section>
+
 </section>
 <section class="lr-section" id="hotel" data-section="hotel" aria-labelledby="hotel-title">
         <h2 id="hotel-title" class="reveal"><span aria-hidden="true">🏨</span> Отель и тур</h2>
