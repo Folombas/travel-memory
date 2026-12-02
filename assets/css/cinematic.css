@@ -1,0 +1,20 @@
+/* CINEMATIC TRAVEL JOURNAL — editorial magazine aesthetic */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root{
+--cin-noir:#0a0908;--cin-noir-soft:#1a1816;--cin-parchment:#f4ede4;--cin-parchment-dim:#d9cfc2;
+--cin-gold:#c9a961;--cin-gold-bright:#e8c87a;--cin-crimson:#8b2635;--cin-ink:#2a2725;
+--cin-divider:rgba(244,237,228,.12);--cin-font-serif:'Playfair Display',Georgia,serif;
+--cin-font-sans:'Inter',system-ui,sans-serif;--cin-font-mono:'JetBrains Mono',monospace;
+--cin-ease:cubic-bezier(.77,0,.175,1);--cin-dur:700ms;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--cin-noir);color:var(--cin-parchment);font-family:var(--cin-font-sans);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:var(--cin-gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color var(--cin-dur)}
+a:hover{border-bottom-color:var(--cin-gold)}
+::selection{background:var(--cin-gold);color:var(--cin-noir)}
+h1,h2,h3,.serif{font-family:var(--cin-font-serif);font-weight:400;letter-spacing:-.02em;line-height:1.05}
+.mono{font-family:var(--cin-font-mono)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
