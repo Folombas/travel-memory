@@ -18,3 +18,21 @@ a:hover{border-bottom-color:var(--cin-gold)}
 h1,h2,h3,.serif{font-family:var(--cin-font-serif);font-weight:400;letter-spacing:-.02em;line-height:1.05}
 .mono{font-family:var(--cin-font-mono)}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
+.cin-hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--cin-noir)}
+.cin-hero__bg{position:absolute;inset:-10%;background-size:cover;background-position:center;filter:brightness(.45) contrast(1.1);transform:translateZ(0)}
+.cin-hero__inner{position:relative;z-index:2;text-align:center;padding:2rem;max-width:1100px}
+.cin-hero__kicker{font-family:var(--cin-font-mono);font-size:.85rem;letter-spacing:.35em;text-transform:uppercase;color:var(--cin-gold);margin-bottom:2rem}
+.cin-hero__title{font-size:clamp(3.5rem,11vw,9rem);font-weight:900;color:var(--cin-parchment);text-shadow:0 8px 40px rgba(0,0,0,.7);margin-bottom:1rem}
+.cin-hero__title em{font-style:italic;color:var(--cin-gold);font-weight:400}
+.cin-hero__sub{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:300;color:var(--cin-parchment-dim);max-width:60ch;margin:0 auto;font-style:italic}
+.cin-hero__meta{display:flex;justify-content:center;gap:3rem;margin-top:3rem;font-family:var(--cin-font-mono);font-size:.9rem;color:var(--cin-parchment-dim)}
+.cin-hero__meta span{display:block}
+.cin-hero__meta strong{display:block;color:var(--cin-parchment);font-size:1.1rem;font-weight:500;margin-top:.3rem}
+.cin-chapter{position:relative;padding:8rem 2rem;max-width:1200px;margin:0 auto}
+.cin-chapter__num{font-family:var(--cin-font-serif);font-size:clamp(8rem,25vw,22rem);font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--cin-gold);line-height:.8;opacity:.25;position:absolute;top:4rem;left:2rem;z-index:1;pointer-events:none}
+.cin-chapter__content{position:relative;z-index:2;margin-left:auto;max-width:720px}
+.cin-chapter__kicker{font-family:var(--cin-font-mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cin-gold);margin-bottom:1rem;display:block}
+.cin-chapter h2{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:400;margin-bottom:1.5rem;color:var(--cin-parchment)}
+.cin-chapter h2 em{font-style:italic;color:var(--cin-gold-bright)}
+.cin-chapter p{font-size:1.15rem;line-height:1.85;color:var(--cin-parchment-dim);margin-bottom:1.5rem}
+.cin-chapter p:first-of-type::first-letter{font-family:var(--cin-font-serif);font-size:4rem;font-weight:700;float:left;line-height:.85;padding:.4rem .8rem 0 0;color:var(--cin-gold)}
