@@ -1,66 +1,13 @@
-<!DOCTYPE html>
-<html lang="ru" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Travel Memory — дневник семи путешествий Гоши: Турция, Доминикана, Балканы, Таиланд, Филиппины, Вьетнам, Испания.">
-  <meta name="theme-color" content="#050e1d">
-  <meta property="og:title" content="Travel Memory — дневник путешествий">
-  <meta property="og:description" content="Семь путешествий, 11 стран, 4 года дорог. Личный тревел-дневник.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
-  <title>Travel Memory — дневник путешествий</title>
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/animations.css">
-  <script defer src="assets/js/data.js"></script>
-  <script defer src="assets/js/utils.js"></script>
-  <script defer src="assets/js/components.js"></script>
-  <script defer src="assets/js/home.js"></script>
-  <script defer src="assets/js/trip.js"></script>
-  <script defer src="assets/js/main.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/m3.css"></head>
+<!DOCTYPE html><html lang="ru" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Travel Memory · хроники путешествий</title><meta name="description" content="Семь путешествий 2017–2020 в Material Design 3."><meta name="theme-color" content="#0b1a26"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/m3.css"><script defer src="assets/js/data.js"></script><script defer src="assets/js/main.js"></script><script defer src="assets/js/m3.js"></script></head>
 <body data-page="home">
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="logo" href="index.html">TM ✈️</a>
-      <nav class="nav-menu" id="site-nav" aria-label="Основная навигация">
-        <a href="index.html">Главная</a>
-        <a href="index.html#trips">Путешествия</a>
-        <a href="https://github.com/Folombas/travel-memory" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-      <div class="site-header__actions">
-        <button class="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
-        <button class="nav-burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">☰</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section id="hero" class="container" aria-label="О проекте">
-      <h1 class="hero-title text-gradient">Travel Memory</h1>
-      <p class="hero-sub">От курьерских маршрутов — к маршрутам по планете. Хроники семи путешествий, четыре года дорог и сотни фотографий.</p>
-      <div class="hero-stats" aria-label="Статистика путешествий"></div>
-      <a class="btn btn--primary" href="#trips">К картам путешествий ↓</a>
-    </section>
-
-    <section id="trips" class="container section" aria-label="Все путешествия">
-      <h2 class="section-title">🧳 Путешествия</h2>
-<a class="tm-featured" href="trips/turkey-2017.html"><img class="tm-featured__img" src="assets/images/turkey/more.jpg" alt="Турция · Ликийский берег" loading="lazy"><span class="tm-featured__body"><span class="tm-featured__kicker">Глава 01 · полный лонгрид</span><span class="tm-featured__title">Турция, весна 2017</span><span class="tm-featured__sub">Первая зарубежная поездка · Текирова · Тахталы · Кекова</span><span class="tm-featured__cta">Читать дневник →</span></span></a>
-      <div class="trip-grid"></div>
-    </section>
-
-    <section id="timeline" class="container section" aria-label="Хронология путешествий">
-      <h2 class="section-title">📜 Хронология</h2>
-      <div class="timeline"></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <span>Гоша · 2017–2020 на дорогах</span>
-      <a href="https://github.com/Folombas" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </footer>
-</body>
-</html>
+<header class="m3-appbar" id="appbar"><div class="m3-appbar__row"><a class="m3-appbar__brand" href="#top">Travel<span>Memory</span></a><nav class="m3-appbar__nav" aria-label="Навигация"><a href="#trips">Путешествия</a><a href="#about">Об авторе</a></nav><button class="m3-icon-btn" id="theme-toggle" aria-label="Переключить тему"><span class="theme-icon">◐</span></button></div></header>
+<main id="main">
+<section class="hero" id="top"><div class="hero__inner"><p class="label-lg reveal">Material You · 2017–2020</p><h1 class="display-lg reveal">Путешествия,<br>которые стали кодом жизни</h1><p class="body-lg reveal">Семь глав: от первого загранштампа в Турции до весенней Испании. Интерактивный дневник с билетами, маршрутами и личными заметками.</p><div class="hero__actions reveal"><a class="m3-btn m3-btn--filled m3-btn--lg" href="trips/turkey-2017.html">Открыть первую главу</a><a class="m3-btn m3-btn--outlined m3-btn--lg" href="#trips">Все путешествия</a></div><dl class="hero__stats reveal"><div><dd data-count="7">0</dd><dt>путешествий</dt></div><div><dd data-count="11">0</dd><dt>стран</dt></div><div><dd data-count="4">0</dd><dt>года</dt></div><div><dd data-count="3">0</dd><dt>континента</dt></div></dl></div><div class="hero__glow" aria-hidden="true"></div></section>
+<section class="section" id="trips"><div class="section__head reveal"><p class="label-lg">Архив глав</p><h2 class="headline-lg">Хронология поездок</h2></div><div class="m3-chip-row reveal" role="group" aria-label="Фильтр по годам"><button class="m3-chip is-active" data-filter="all" aria-pressed="true">Все</button><button class="m3-chip" data-filter="2017" aria-pressed="false">2017</button><button class="m3-chip" data-filter="2018" aria-pressed="false">2018</button><button class="m3-chip" data-filter="2019" aria-pressed="false">2019</button><button class="m3-chip" data-filter="2020" aria-pressed="false">2020</button></div><div class="trip-grid" id="trip-grid" aria-live="polite"></div></section>
+<section class="section" id="about"><div class="m3-card about-card reveal"><div class="about-card__avatar" aria-hidden="true">G</div><div><p class="label-lg">Об авторе</p><h2 class="headline-sm">Гоша</h2><p class="body-lg">Traveler & Future AI Engineer. Этот сайт — попытка сохранить маршруты, эмоции и уроки дороги в том виде, в каком они ощущались тогда.</p></div></div></section>
+</main>
+<footer class="m3-footer"><p>Travel Memory · Гоша · 2017–2020 · Material Design 3</p></footer>
+<button class="m3-fab" id="fab-top" aria-label="Наверх">↑</button>
+<nav class="m3-navbar" aria-label="Мобильная навигация"><a href="#top" class="is-active"><span>⌂</span>Главная</a><a href="#trips"><span>🧳</span>Главы</a><a href="trips/turkey-2017.html"><span>📖</span>Турция</a><a href="#about"><span>👤</span>Автор</a></nav>
+<dialog id="trip-dialog" class="m3-dialog"><div class="m3-dialog__inner"><img id="trip-dialog-cover" class="m3-dialog__cover" src="" alt=""><div class="m3-dialog__body"><p class="label-lg" id="trip-dialog-date"></p><h3 class="headline-sm" id="trip-dialog-title"></h3><p class="body-lg" id="trip-dialog-story"></p><button class="m3-btn m3-btn--text" data-close>Закрыть</button></div></div></dialog>
+</body></html>
