@@ -142,3 +142,7 @@ h1,h2,h3,.display{font-family:var(--md-ref-typeface-brand);letter-spacing:-.02em
 .bg-aurora{opacity:.5}
 .m3-ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.18;transform:scale(0);animation:ripple .6s var(--md-sys-motion-easing-emphasized);pointer-events:none}
 @keyframes ripple{to{transform:scale(4);opacity:0}}
+@media (max-width:639px){.m3-appbar__nav{display:none}.hero{min-height:auto;padding-top:5.5rem}.m3-fab{bottom:5.2rem}}
+@media (min-width:640px){.m3-navbar{display:none}}
+html{color-scheme:dark light}
+[data-theme="light"]{color-scheme:light}
