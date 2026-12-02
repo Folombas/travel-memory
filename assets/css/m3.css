@@ -146,3 +146,5 @@ h1,h2,h3,.display{font-family:var(--md-ref-typeface-brand);letter-spacing:-.02em
 @media (min-width:640px){.m3-navbar{display:none}}
 html{color-scheme:dark light}
 [data-theme="light"]{color-scheme:light}
+
+.longread-hero{--hero-photo:url('../images/turkey/more.jpg')}
