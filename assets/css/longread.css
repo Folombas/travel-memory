@@ -176,4 +176,4 @@ h3{font-size:clamp(1.15rem,2.5vw,1.5rem);font-weight:700}
 @media (max-width:760px){.section-nav{display:none}.bp-stamp{position:static;display:inline-block;margin-top:1rem;rotate:-3deg}}
 
 /* tm-hero-photo */
-.longread-hero{background-image:linear-gradient(180deg,rgba(4,21,32,.68),rgba(4,21,32,.94)),url('../images/turkey/cocktail-2.jpg');background-size:cover;background-position:center;border-radius:var(--radius-lg);padding:var(--space);margin-top:calc(var(--header-h) + 1rem)}
+.longread-hero{background-image:linear-gradient(180deg,rgba(4,21,32,.68),rgba(4,21,32,.94)),url('../images/turkey/more.jpg');background-size:cover;background-position:center;border-radius:var(--radius-lg);padding:var(--space);margin-top:calc(var(--header-h) + 1rem)}
