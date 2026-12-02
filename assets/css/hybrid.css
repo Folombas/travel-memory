@@ -33,3 +33,11 @@
 @media(min-width:1080px){.hy-rail{display:flex}}
 .hero .display-lg{font-family:var(--hy-serif);font-weight:900;letter-spacing:-.03em}
 @media(prefers-reduced-motion:reduce){.hy-hero-bg{transform:none!important}}
+/* hy-photo-fix */
+.longread-hero{--hero-photo:url('../images/turkey/more.jpg')}
+.hy-hero-bg{background-image:url('../images/turkey/more.jpg');background-color:var(--md-sys-color-surface-container-high);animation:hy-ken 26s ease-in-out infinite alternate}
+@keyframes hy-ken{from{scale:1}to{scale:1.07}}
+.longread-hero::after{background:radial-gradient(120% 90% at 50% 18%,transparent 42%,color-mix(in srgb,var(--md-sys-color-surface) 55%,transparent) 100%),linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--md-sys-color-surface) 45%,transparent) 62%,var(--md-sys-color-surface) 100%)}
+[data-theme="light"] .hy-hero-bg{filter:brightness(.92) saturate(1.05) contrast(1)}
+[data-theme="light"] .longread-hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--md-sys-color-surface) 58%,transparent) 0%,color-mix(in srgb,var(--md-sys-color-surface) 86%,transparent) 55%,var(--md-sys-color-surface) 92%)}
+@media(prefers-reduced-motion:reduce){.hy-hero-bg{animation:none}}

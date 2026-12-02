@@ -242,3 +242,5 @@ ul.playlist__tracks{list-style:none!important;margin:0!important;padding:0!impor
 .weather-card{display:flex;flex-direction:column;align-items:center;gap:.2rem}
 [data-theme="light"]{--md-sys-color-on-surface-variant:#394340;--md-sys-color-outline:#66706d}
 @media(prefers-reduced-motion:reduce){.reveal:is(h1,h2,h3),.reveal .display-lg,.reveal .headline-lg,.reveal .headline-sm,.reveal h2{clip-path:none}.m3-dialog[open],.lightbox[open],.m3-dialog::backdrop,.lightbox::backdrop{animation:none}}
+
+.longread-hero{--hero-photo:url('../images/turkey/more.jpg')}
