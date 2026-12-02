@@ -149,3 +149,7 @@ p { color: var(--text-2); }
 .btn--primary:hover { box-shadow: var(--shadow-glow); transform: translateY(-2px); }
 
 body.nav-locked { overflow: hidden; }
+
+.tm-longread-pill{position:fixed;bottom:1rem;right:1rem;z-index:90;padding:.7rem 1rem;border-radius:99px;background:linear-gradient(120deg,#2dd4bf,#e6c690);color:#041520;font-weight:800;text-decoration:none;box-shadow:0 8px 30px rgba(2,10,18,.5);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.tm-longread-pill:hover{transform:translateY(-3px)}
+@media (max-width:640px){.tm-longread-pill{bottom:.7rem;right:.7rem;padding:.55rem .85rem;font-size:.85rem}}
