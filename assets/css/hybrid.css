@@ -39,3 +39,16 @@
 .longread-hero::after{z-index:1}
 .longread-hero>*:not(.hy-hero-bg){position:relative;z-index:2}
 [data-theme="light"] .hy-hero-bg{filter:brightness(.9) saturate(1.05) contrast(1)}
+
+/* dominican-v1 */
+.vs-card{padding:1.6rem;border-radius:var(--md-sys-shape-corner-l);background:var(--md-sys-color-surface-container-low);border:1px solid var(--md-sys-color-outline-variant)}
+.vs-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+.vs-switch{appearance:none;-webkit-appearance:none;width:56px;height:32px;border-radius:999px;background:var(--md-sys-color-surface-container-highest);border:1px solid var(--md-sys-color-outline);position:relative;cursor:pointer;transition:background .3s var(--md-sys-motion-easing-standard)}
+.vs-switch::after{content:"";position:absolute;top:50%;left:6px;translate:0 -50%;width:20px;height:20px;border-radius:50%;background:var(--md-sys-color-on-surface-variant);transition:all .35s var(--md-sys-motion-easing-emphasized)}
+.vs-switch:checked{background:var(--md-sys-color-primary-container)}
+.vs-switch:checked::after{left:28px;width:24px;height:24px;background:var(--md-sys-color-on-primary-container)}
+.vs-real{display:none}
+.vs-card:has(.vs-switch:checked) .vs-real{display:block;animation:sc-enter .5s var(--md-sys-motion-easing-decelerate)}
+.vs-card:has(.vs-switch:checked) .vs-expect{display:none}
+.bar-card .money-row{grid-template-columns:90px 1fr auto}
+.bar-card .money-row strong{font-size:1rem;font-family:var(--md-ref-typeface-plain)}
