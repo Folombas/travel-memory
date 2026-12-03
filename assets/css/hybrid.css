@@ -101,3 +101,15 @@ html[data-theme="light"] body[data-trip="dominican-2017"]{
 }
 body[data-trip="dominican-2017"] .bg-aurora{background:radial-gradient(42% 52% at 18% 22%,rgba(34,211,238,.24),transparent 70%),radial-gradient(38% 46% at 82% 28%,rgba(251,191,36,.18),transparent 70%),radial-gradient(46% 56% at 52% 92%,rgba(251,113,133,.14),transparent 75%),linear-gradient(160deg,#04141c,#08202b)}
 html[data-theme="light"] body[data-trip="dominican-2017"] .bg-aurora{background:radial-gradient(42% 52% at 18% 22%,rgba(0,104,116,.14),transparent 70%),radial-gradient(38% 46% at 82% 28%,rgba(122,89,0,.12),transparent 70%),linear-gradient(160deg,#f2fbfd,#e0ecf0)}
+
+/* caribbean-resort-v1 */
+.resort-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.resort-card{padding:1.3rem;border-radius:var(--md-sys-shape-corner-l);background:var(--md-sys-color-surface-container-low);border:1px solid var(--md-sys-color-outline-variant);border-top:3px solid var(--md-sys-color-primary);display:flex;flex-direction:column;gap:.4rem;transition:transform .35s var(--md-sys-motion-easing-emphasized),box-shadow .35s,border-radius .35s}
+.resort-card:nth-child(2){border-top-color:var(--md-sys-color-secondary)}
+.resort-card:nth-child(3){border-top-color:var(--md-sys-color-tertiary)}
+.resort-card:nth-child(4){border-top-color:var(--md-sys-color-primary)}
+.resort-card:nth-child(5){border-top-color:var(--md-sys-color-secondary)}
+.resort-card:hover{transform:translateY(-6px);box-shadow:var(--md-sys-elevation-3);border-radius:var(--md-sys-shape-corner-xl)}
+.resort-card__icon{font-size:1.9rem}
+.resort-card__day{font-family:var(--md-ref-typeface-brand);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--md-sys-color-secondary)}
+.resort-card .body-lg{font-size:.95rem}
