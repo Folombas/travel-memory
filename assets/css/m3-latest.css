@@ -497,3 +497,72 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* m3-latest-surface-tint-cards */
+.m3-card-surface-1 { background: color-mix(in srgb, var(--md-sys-color-surface-tint) 5%, var(--md-sys-color-surface)); }
+.m3-card-surface-2 { background: color-mix(in srgb, var(--md-sys-color-surface-tint) 8%, var(--md-sys-color-surface)); }
+.m3-card-surface-3 { background: color-mix(in srgb, var(--md-sys-color-surface-tint) 11%, var(--md-sys-color-surface)); }
+
+/* M3 elevated card with proper shadow */
+.m3-card-elevated-l1 { box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15); }
+.m3-card-elevated-l2 { box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 2px 6px 2px rgba(0,0,0,0.15); }
+.m3-card-elevated-l3 { box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 4px 8px 3px rgba(0,0,0,0.15); }
+
+/* M3 FAB with proper elevation */
+.m3-fab-l1 { box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15); }
+.m3-fab-l2 { box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 2px 6px 2px rgba(0,0,0,0.15); }
+.m3-fab-l3 { box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 4px 8px 3px rgba(0,0,0,0.15); }
+
+/* M3 dialog with container transform */
+.m3-dialog-container {
+  animation: m3-dialog-in var(--md-sys-motion-duration-long-3) var(--md-sys-motion-easing-emphasized-decelerate);
+}
+@keyframes m3-dialog-in {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* M3 snackbar with action */
+.m3-snackbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  border-radius: var(--md-sys-shape-corner-s);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 2px 6px 2px rgba(0,0,0,0.15);
+  font: var(--md-sys-typescale-body-medium);
+}
+.m3-snackbar__action {
+  color: var(--md-sys-color-primary);
+  font: var(--md-sys-typescale-label-large);
+  text-transform: uppercase;
+  letter-spacing: 0.0625em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+/* M3 linear progress with buffer */
+.m3-progress-linear__buffer {
+  position: absolute;
+  height: 100%;
+  background: var(--md-sys-color-surface-container-highest);
+  opacity: 0.4;
+}
+
+/* M3 circular progress */
+.m3-progress-circular__track {
+  stroke: var(--md-sys-color-surface-container-highest);
+}
+.m3-progress-circular__indicator {
+  stroke: var(--md-sys-color-primary);
+  stroke-linecap: round;
+  animation: m3-circular-rotate 1.4s linear infinite;
+}
+@keyframes m3-circular-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
