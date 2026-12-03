@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="ru" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Фабрика контента · Travel Memory</title>
+<style>
+:root{--bg:#0b1a26;--s0:#07121c;--s1:#0e1c28;--s2:#122230;--s3:#1a2c3a;--tx:#eaf2f7;--tx2:#9db8c6;--pr:#5fd9c6;--prc:#005048;--onpr:#003731;--sd:#e6c690;--sdc:#5a4319;--onsd:#f6e7c9;--ol:#33444f;--ease:cubic-bezier(.2,0,0,1);--serif:'Playfair Display',Georgia,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,Consolas,monospace}
+[data-theme=light]{--bg:#f4faf9;--s0:#fff;--s1:#eef4f2;--s2:#e9efed;--s3:#e3e9e7;--tx:#171d1b;--tx2:#394340;--pr:#006a60;--prc:#7ff0e0;--onpr:#00201c;--sd:#7a5900;--sdc:#f6e7c9;--onsd:#261a00;--ol:#bec9c5}
+*{box-sizing:border-box;margin:0;padding:0}html{scrollbar-color:var(--ol) transparent;scrollbar-width:thin}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 var(--sans);min-height:100vh}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:var(--ol);border-radius:99px;border:3px solid var(--bg)}
+::selection{background:var(--prc);color:var(--onpr)}
+.wrap{max-width:1100px;margin:auto;padding:1.2rem}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--ol)}
+header .wrap{display:flex;align-items:center;gap:1rem;padding:.7rem 1.2rem}
+.brand{font-weight:800;font-size:1.1rem;color:var(--tx);text-decoration:none}.brand b{color:var(--pr)}
+header a.back{margin-left:auto;color:var(--pr);text-decoration:none;font-size:.9rem}
+h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;margin:.6rem 0}
+h1 em{color:var(--sd);font-style:italic}
+.lead{color:var(--tx2);max-width:70ch}
+.panel{background:var(--s1);border:1px solid var(--ol);border-radius:16px;padding:1.2rem;margin:1.2rem 0}
+label{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);margin:.6rem 0 .25rem}
+textarea,input,select{width:100%;background:var(--s2);color:var(--tx);border:1px solid var(--ol);border-radius:10px;padding:.6rem .8rem;font:inherit}
+textarea{min-height:120px;resize:vertical;font-family:var(--mono);font-size:.9rem}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--pr);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.55rem 1.2rem;border:0;border-radius:999px;font:600 .95rem var(--sans);cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--pr);color:var(--onpr)}.btn-t{background:var(--sdc);color:var(--onsd)}.btn-g{background:transparent;color:var(--pr);border:1px solid var(--ol)}
+.btn:hover{box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+#drop{border:2px dashed var(--ol);border-radius:14px;padding:1.2rem;text-align:center;color:var(--tx2);cursor:pointer;transition:border-color .3s,background .3s}
+#drop.over{border-color:var(--pr);background:var(--s2)}
+#previews{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+#previews figure{width:110px}#previews img{width:110px;height:74px;object-fit:cover;border-radius:8px;border:1px solid var(--ol)}
+#previews figcaption{font-size:.68rem;color:var(--tx2);word-break:break-all}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem}
+.toolbar input,.toolbar select{width:auto;flex:1;min-width:120px}
+#count{font-family:var(--mono);color:var(--sd);font-size:.85rem}
+ul#list{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+#list li{background:var(--s2);border:1px solid var(--ol);border-radius:12px;padding:.8rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+#list .t{font-weight:700;flex:1;min-width:180px}
+.chip{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .7rem;border-radius:999px;background:var(--s3);color:var(--tx2);border:1px solid var(--ol)}
+.chip.pr{background:var(--prc);color:var(--onpr);border-color:transparent}.chip.sd{background:var(--sdc);color:var(--onsd);border-color:transparent}
+#list .ops{display:flex;gap:.4rem}
+#list .ops button{min-height:36px;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--ol);background:transparent;color:var(--tx);cursor:pointer;font-size:.8rem}
+#list .ops button:hover{background:var(--s3)}
+pre{background:var(--s0);border:1px solid var(--ol);border-radius:12px;padding:1rem;overflow:auto;font:.82rem/1.5 var(--mono);color:var(--tx);max-height:320px;white-space:pre-wrap;word-break:break-word}
+.snack{position:fixed;left:50%;translate:-50% 0;bottom:1.4rem;background:var(--tx);color:var(--bg);padding:.7rem 1.2rem;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;transform:translateY(12px);z-index:99}
+.snack.on{opacity:1;transform:none}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="../index.html">TM <b>🏭 Фабрика контента</b></a><button class="btn btn-g" id="theme" type="button">◐ Тема</button><a class="back" href="../index.html">← На сайт</a></div></header>
+<main class="wrap">
+<h1>Вставь пост — <em>получи коммит</em></h1>
+<p class="lead">Скрины не грузятся в чат? Не страшно: вставь текст поста ВК сюда (или дропни файлы для превью), фабрика сама вытащит даты, серии, части, хронометраж и реакции, разложит по разделам и сгенерирует готовый bash-коммит со staged-фрагментом.</p>
+<section class="panel">
+<label for="raw">Текст поста ВК</label>
+<textarea id="raw" placeholder="Вставь сюда текст поста… Ctrl+Enter = разобрать"></textarea>
+<div class="row">
+<div><label for="chapter">Глава</label><select id="chapter"><option value="dominican-2017">Доминикана 2017</option><option value="turkey-2017">Турция 2017</option><option value="balkans-2018">Балканы 2018</option><option value="thailand-2018">Таиланд 2018</option><option value="philippines-2019">Филиппины 2019</option><option value="vietnam-2019">Вьетнам 2019</option><option value="spain-2020">Испания 2020</option></select></div>
+<div><label for="section">Раздел</label><select id="section"><option value="timeline">🗓️ Хроника</option><option value="diary">📖 Дневник</option><option value="facts">🧾 Факты</option><option value="series">🎬 Сериал</option><option value="gallery">🖼️ Медиа</option></select></div>
+<div><label for="f-date">Дата (дд.мм.гггг)</label><input id="f-date" placeholder="14.07.2017"></div>
+<div><label for="f-day">День №</label><input id="f-day" placeholder="8"></div>
+</div>
+<div class="row">
+<div><label for="f-title">Заголовок</label><input id="f-title" placeholder="Первый собор Америки"></div>
+<div><label for="f-series">Серия</label><input id="f-series" placeholder="9"></div>
+<div><label for="f-part">Часть</label><input id="f-part" placeholder="3"></div>
+<div><label for="f-dur">Хронометраж</label><input id="f-dur" placeholder="35:10"></div>
+</div>
+<div class="row">
+<div><label for="f-likes">❤️ лайки</label><input id="f-likes" placeholder="7"></div>
+<div><label for="f-shares">↪ репосты</label><input id="f-shares" placeholder="7"></div>
+<div><label for="f-pub">Публикация ВК</label><input id="f-pub" placeholder="23.03.2018"></div>
+<div><label for="f-value">Факт: значение</label><input id="f-value" placeholder="88:01"></div>
+</div>
+<label for="f-body">Текст / цитата / подпись факта</label>
+<textarea id="f-body" style="min-height:80px" placeholder="Тело записи или цитата в «…»"></textarea>
+<div id="drop">📥 Дропни скрины/фото сюда — превью + имена файлов для assets/images/&lt;глава&gt;/<input type="file" id="file" accept="image/*" multiple class="hide"></div>
+<div id="previews"></div>
+<div class="actions"><button class="btn btn-p" id="parse" type="button">⚡ Разобрать текст</button><button class="btn btn-t" id="add" type="button">＋ В черновики</button><button class="btn btn-g" id="clear" type="button">Очистить форму</button></div>
+</section>
+<section class="panel">
+<div class="toolbar"><input id="search" placeholder="Поиск по черновикам…"><select id="fChapter"><option value="">Все главы</option></select><select id="fSection"><option value="">Все разделы</option><option value="timeline">Хроника</option><option value="diary">Дневник</option><option value="facts">Факты</option><option value="series">Сериал</option><option value="gallery">Медиа</option></select><select id="sort"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="title">По заголовку</option></select><span id="count"></span></div>
+<ul id="list"></ul>
+<div class="actions"><button class="btn btn-p" id="export" type="button">📦 Сгенерировать коммит</button><button class="btn btn-g" id="copy" type="button">Копировать bash</button><button class="btn btn-g" id="dl" type="button">Скачать .sh</button></div>
+<label>bash-коммит (staged-фрагмент в docs/inbox/)</label><pre id="bashout"># нажми «Сгенерировать коммит»</pre>
+<label>HTML-фрагменты</label><pre id="out"></pre>
+</section>
+</main>
+<div class="snack" id="snack" role="status"></div>
+<script>
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var KEY="tm-ingest-drafts";
+var drafts=[];try{drafts=JSON.parse(localStorage.getItem(KEY)||"null")||[]}catch(e){drafts=[]}
+if(!drafts.length){drafts=[
+{id:"s1",chapter:"dominican-2017",section:"series",date:"13.07.2017",day:"7",title:"Райский отдых на острове Саона",series:"8",part:"2",dur:"30:48",likes:"8",shares:"2",pub:"11.03.2018",body:"Карибское море"},
+{id:"s2",chapter:"dominican-2017",section:"series",date:"14.07.2017",day:"8",title:"Дворец Президента в Санто-Доминго",series:"9",part:"2",dur:"22:03",likes:"10",shares:"10",pub:"21.03.2018",body:"Санто-Доминго"},
+{id:"s3",chapter:"dominican-2017",section:"series",date:"14.07.2017",day:"8",title:"Первый собор Америки",series:"9",part:"3",dur:"35:10",likes:"7",shares:"7",pub:"23.03.2018",body:"Санто-Доминго"},
+{id:"f1",chapter:"dominican-2017",section:"facts",date:"",day:"",title:"",value:"88:01",body:"суммарный хронометраж трёх частей",series:"",part:"",dur:"",likes:"",shares:"",pub:""},
+{id:"f2",chapter:"dominican-2017",section:"facts",date:"",day:"",title:"",value:"2 океана",body:"Атлантика — дикий пляж, Карибы — Саона",series:"",part:"",dur:"",likes:"",shares:"",pub:""}];save()}
+function save(){localStorage.setItem(KEY,JSON.stringify(drafts))}
+function snack(m){var s=$("snack");s.textContent=m;s.classList.add("on");clearTimeout(s._t);s._t=setTimeout(function(){s.classList.remove("on")},2200)}
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var files=[];
+function parse(){var t=$("raw").value;
+ var g=function(re){var m=t.match(re);return m?m[1]:""};
+ $("f-date").value=g(/(\d{2}\.\d{2}\.\d{4})/);
+ $("f-day").value=g(/[Дд]ень\s*(\d+)/);
+ $("f-series").value=g(/(\d+)\s*серия/);
+ $("f-part").value=g(/(\d+)\s*часть/);
+ $("f-dur").value=g(/(\d{1,2}:\d{2})/);
+ $("f-likes").value=g(/❤️\s*(\d+)/);
+ $("f-shares").value=g(/↪\s*(\d+)/);
+ var lines=t.split(/\n+/).map(function(x){return x.trim()}).filter(Boolean);
+ var title=lines.find(function(x){return /серия|часть/i.test(x)})?lines[lines.findIndex(function(x){return /серия|часть/i.test(x)})+1]||"":lines[0]||"";
+ $("f-title").value=title.replace(/^[-–—\s]+/,"");
+ var q=t.match(/«([^»]{20,})»/);
+ $("f-body").value=q?q[0]:t.trim();
+ if($("f-series").value&&$("f-part").value)$("section").value="series";
+ else if(q)$("section").value="diary";
+ else if($("f-date").value&&$("f-day").value)$("section").value="timeline";
+ else $("section").value="facts";
+ snack("Разобрано: проверь поля и добавь в черновики")}
+function readForm(){return{id:"d"+Date.now(),chapter:$("chapter").value,section:$("section").value,date:$("f-date").value,day:$("f-day").value,title:$("f-title").value,series:$("f-series").value,part:$("f-part").value,dur:$("f-dur").value,likes:$("f-likes").value,shares:$("f-shares").value,pub:$("f-pub").value,value:$("f-value").value,body:$("f-body").value,files:files.slice()}}
+function clearForm(){["raw","f-date","f-day","f-title","f-series","f-part","f-dur","f-likes","f-shares","f-pub","f-value","f-body"].forEach(function(i){$(i).value=""});files=[];$("previews").innerHTML=""}
+function visible(){var q=$("search").value.toLowerCase(),fc=$("fChapter").value,fs=$("fSection").value,so=$("sort").value;
+ var v=drafts.filter(function(d){return(!fc||d.chapter===fc)&&(!fs||d.section===fs)&&(!q||(d.title+" "+d.body+" "+d.date).toLowerCase().indexOf(q)>=0)});
+ v.sort(function(a,b){if(so==="title")return(a.title||"").localeCompare(b.title||"");var ka=(a.date||"").split(".").reverse().join(""),kb=(b.date||"").split(".").reverse().join("");return so==="old"?ka.localeCompare(kb):kb.localeCompare(ka)});
+ return v}
+function render(){var v=visible();$("count").textContent=v.length+" записей";
+ $("list").innerHTML=v.map(function(d){return '<li><span class="t">'+esc(d.title||d.value||d.body.slice(0,60))+'</span><span class="chip pr">'+esc(d.chapter)+'</span><span class="chip sd">'+esc(d.section)+'</span><span class="chip">'+esc(d.date||"без даты")+'</span><span class="ops"><button data-edit="'+d.id+'">✎</button><button data-del="'+d.id+'">🗑</button></span></li>'}).join("")||"<li>Пусто — добавь первый черновик</li>";
+ var fc=$("fChapter");if(fc.options.length<=1){var chs={};drafts.forEach(function(d){chs[d.chapter]=1});Object.keys(chs).forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c;fc.appendChild(o)})}}
+function fragment(d){var c=d.chapter;
+ if(d.section==="timeline")return '<li class="tl-node is-dated"><div class="tl-dot" aria-hidden="true"></div><article class="tl-card glass"><time datetime="'+esc(d.date.split(".").reverse().join("-"))+'">'+esc(d.date)+'</time><h3>'+esc(d.title)+'</h3><p>'+esc(d.body)+'</p>'+(d.day?'<span class="chip">День '+esc(d.day)+'</span>':'')+'</article></li>';
+ if(d.section==="diary")return '<figure class="diary-card glass reveal"><blockquote>'+esc(d.body.replace(/^«|»$/g,""))+'</blockquote><figcaption><span class="avatar avatar--small" aria-hidden="true">A</span><span>Александр Фоломкин · пост ВК · '+esc(d.date||d.pub)+'</span></figcaption></figure>';
+ if(d.section==="facts")return '<div class="fact-card"><span class="fact-card__icon">🧾</span><span class="fact-card__value">'+esc(d.value||d.title)+'</span><span class="fact-card__label">'+esc(d.body)+'</span></div>';
+ if(d.section==="series")return '<article class="ep-card" data-series="'+esc(d.series)+'" data-part="'+esc(d.part)+'" data-day="'+esc(d.day)+'" data-date="'+esc(d.date)+'" data-dur="'+esc(d.dur)+'" data-likes="'+esc(d.likes)+'" data-shares="'+esc(d.shares)+'" data-pub="'+esc(d.pub)+'" data-title="'+esc(d.title)+'" data-place="'+esc(d.body)+'" data-g1="#34d399" data-g2="#062a40" tabindex="0" role="button"><div class="ep-card__thumb" style="--ep1:#34d399;--ep2:#062a40"><span class="ep-card__num">'+esc(d.series)+'</span><span class="ep-card__play" aria-hidden="true">▶</span><span class="ep-card__part">часть '+esc(d.part)+'</span><span class="ep-card__dur">'+esc(d.dur)+'</span></div><div class="ep-card__body"><h3 class="title-lg">'+esc(d.title)+'</h3><p class="ep-card__day">День '+esc(d.day)+' · '+esc(d.date)+'</p><p class="ep-card__meta">❤️ '+esc(d.likes)+' · ↪ '+esc(d.shares)+' · ВК '+esc(d.pub)+'</p></div></article>';
+ var fn=(d.files&&d.files[0])||"photo-1.jpg";
+ return '<li class="media-item"><figure><button type="button" class="media-btn" data-index="0" aria-label="Открыть: '+esc(d.title||fn)+'"><img src="../assets/images/'+esc(c)+'/'+esc(fn)+'" alt="'+esc(d.title||fn)+'" loading="lazy" decoding="async"></button><figcaption>'+esc(d.title||fn)+'</figcaption></figure></li>'}
+function exportAll(){var v=visible();if(!v.length){snack("Нет черновиков для экспорта");return}
+ var frags=v.map(fragment).join("\n");
+ var names=v.map(function(d){return "docs/inbox/"+d.chapter+"__"+d.section+"__"+d.id+".html"});
+ var bash="cd ~/projects/Web/travel-memory\nmkdir -p docs/inbox\n";
+ v.forEach(function(d,i){bash+="cat > "+names[i]+" <<'FRAG'\n"+fragment(d)+"\nFRAG\n"});
+ bash+="git add docs/inbox\ngit commit -m \"chore(inbox): stage "+v.length+" content fragment(s) from factory\"\ngit push origin main\n";
+ $("bashout").textContent=bash;$("out").textContent=frags;snack("Сгенерировано: "+v.length+" фрагмент(ов)")}
+function copy(){var t=$("bashout").textContent;if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){snack("bash скопирован")})}else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();snack("bash скопирован")}}
+function dl(){var b=new Blob([$("bashout").textContent],{type:"text/x-shellscript"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tm-ingest-commit.sh";a.click();URL.revokeObjectURL(a.href);snack("Скачан .sh")}
+$("parse").addEventListener("click",parse);
+$("raw").addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();parse()}});
+$("add").addEventListener("click",function(){var d=readForm();if(!d.title&&!d.body&&!d.value){snack("Заполни заголовок или текст");return}drafts.unshift(d);save();render();clearForm();snack("Черновик добавлен")});
+$("clear").addEventListener("click",clearForm);
+$("list").addEventListener("click",function(e){var ed=e.target.closest("[data-edit]"),de=e.target.closest("[data-del]");
+ if(ed){var d=drafts.find(function(x){return x.id===ed.dataset.edit});if(!d)return;$("chapter").value=d.chapter;$("section").value=d.section;["date","day","title","series","part","dur","likes","shares","pub","value","body"].forEach(function(k){var el=$("f-"+k);if(el)el.value=d[k]||""});drafts=drafts.filter(function(x){return x.id!==d.id});save();render();snack("Черновик в форме — правь и добавь заново")}
+ if(de){drafts=drafts.filter(function(x){return x.id!==de.dataset.del});save();render();snack("Удалено")}});
+["search","fChapter","fSection","sort"].forEach(function(i){$(i).addEventListener("input",render)});
+$("export").addEventListener("click",exportAll);$("copy").addEventListener("click",copy);$("dl").addEventListener("click",dl);
+var dz=$("drop");dz.addEventListener("click",function(){$("file").click()});
+["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over")})});
+dz.addEventListener("drop",function(e){handle(e.dataTransfer.files)});
+$("file").addEventListener("change",function(e){handle(e.target.files)});
+function handle(fl){[].slice.call(fl).forEach(function(f){if(!/^image\//.test(f.type))return;files.push(f.name);var fig=document.createElement("figure");var img=document.createElement("img");img.src=URL.createObjectURL(f);img.alt=f.name;var cap=document.createElement("figcaption");cap.textContent=f.name;fig.appendChild(img);fig.appendChild(cap);$("previews").appendChild(fig)});if(fl.length)snack("Превью добавлены: имена уйдут в gallery-фрагмент")}
+$("theme").addEventListener("click",function(){var h=document.documentElement;var n=h.getAttribute("data-theme")==="dark"?"light":"dark";h.setAttribute("data-theme",n);localStorage.setItem("tm-ingest-theme",n)});
+var st=localStorage.getItem("tm-ingest-theme");if(st)document.documentElement.setAttribute("data-theme",st);
+render();
+})();
+</script>
+</body></html>
