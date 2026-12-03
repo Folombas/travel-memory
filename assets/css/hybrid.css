@@ -63,3 +63,21 @@
 .fact-card__icon{font-size:1.6rem}
 .fact-card__value{font-family:var(--md-ref-typeface-brand);font-size:1.45rem;font-weight:700;color:var(--md-sys-color-secondary)}
 .fact-card__label{font-size:.85rem;color:var(--md-sys-color-on-surface-variant)}
+
+/* dominican-series-archive-v1 */
+.ep-filter{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 1.2rem}
+.ep-filter .chip{cursor:pointer}
+.ep-count{margin-left:auto;font-family:var(--md-ref-typeface-brand);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--md-sys-color-secondary)}
+.ep-card{cursor:pointer}
+.ep-card.is-hidden{display:none}
+.ep-card:focus-visible{outline:3px solid var(--md-sys-color-primary);outline-offset:3px}
+.ep-dialog{border:none;border-radius:var(--md-sys-shape-corner-xl);background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);max-width:min(560px,92vw);padding:0;box-shadow:var(--md-sys-elevation-4)}
+.ep-dialog::backdrop{background:var(--md-sys-color-scrim)}
+.ep-dialog__thumb{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,var(--ep1,#34d399),var(--ep2,#062a40))}
+.ep-dialog__num{position:absolute;left:.8rem;top:-.8rem;font-family:var(--hy-serif);font-size:6rem;font-weight:900;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.5);opacity:.6}
+.ep-dialog__body{padding:1.4rem;display:flex;flex-direction:column;gap:.7rem}
+.ep-dialog__meta{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.ep-dialog__meta div{background:var(--md-sys-color-surface-container);border-radius:var(--md-sys-shape-corner-s);padding:.6rem .8rem}
+.ep-dialog__meta dt{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant)}
+.ep-dialog__meta dd{font-family:var(--md-ref-typeface-brand);font-weight:600}
+.ep-dialog__actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}

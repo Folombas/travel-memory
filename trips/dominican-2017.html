@@ -136,4 +136,26 @@
 <div class="grain" aria-hidden="true"></div>
 <div id="snackbar" class="m3-snackbar" role="status" aria-live="polite"></div>
 <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption"><button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label="Закрыть">×</button><button class="icon-btn lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Предыдущее">‹</button><figure class="lightbox__figure"><img id="lightbox-img" src="" alt=""><figcaption id="lightbox-caption"></figcaption></figure><button class="icon-btn lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Следующее">›</button><span class="lightbox__counter" id="lightbox-counter" aria-live="polite"></span></dialog>
+<dialog id="ep-dialog" class="ep-dialog" aria-labelledby="ep-title">
+<div class="ep-dialog__thumb" id="ep-thumb"><span class="ep-dialog__num" id="ep-num"></span><span class="ep-card__play" aria-hidden="true">▶</span><span class="ep-card__dur" id="ep-dur"></span></div>
+<div class="ep-dialog__body">
+<p class="label-lg" id="ep-kicker"></p>
+<h3 class="headline-sm" id="ep-title"></h3>
+<dl class="ep-dialog__meta">
+<div><dt>День поездки</dt><dd id="ep-day"></dd></div>
+<div><dt>Дата съёмки</dt><dd id="ep-date"></dd></div>
+<div><dt>Хронометраж</dt><dd id="ep-dur2"></dd></div>
+<div><dt>Публикация ВК</dt><dd id="ep-pub"></dd></div>
+<div><dt>Реакции</dt><dd id="ep-likes"></dd></div>
+<div><dt>Репосты</dt><dd id="ep-shares"></dd></div>
+</dl>
+<div class="ep-dialog__actions">
+<a class="m3-btn m3-btn--filled" id="ep-youtube" href="#" target="_blank" rel="noopener">Смотреть на YouTube</a>
+<button class="m3-btn m3-btn--tonal" id="ep-prev" type="button">‹ Предыдущая</button>
+<button class="m3-btn m3-btn--tonal" id="ep-next" type="button">Следующая ›</button>
+<button class="m3-btn m3-btn--text" id="ep-close" type="button">Закрыть</button>
+</div>
+</div>
+</dialog>
+<script defer src="../assets/js/dominican-series.js"></script>
 </body></html>
