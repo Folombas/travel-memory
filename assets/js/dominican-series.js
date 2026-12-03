@@ -14,7 +14,7 @@ function fill(c){cur=visible.indexOf(c);if(cur<0)cur=0;
  document.getElementById("ep-num").textContent=d.series;
  document.getElementById("ep-dur").textContent=d.dur;
  document.getElementById("ep-dur2").textContent=d.dur;
- document.getElementById("ep-kicker").textContent="Серия "+d.series+" · часть "+d.part+" · "+d.place;
+ document.getElementById("ep-kicker").textContent="Серия "+d.series+(d.part?" · часть "+d.part:"")+" · "+d.place;
  document.getElementById("ep-title").textContent=d.title;
  document.getElementById("ep-day").textContent="День "+d.day;
  document.getElementById("ep-date").textContent=d.date;
