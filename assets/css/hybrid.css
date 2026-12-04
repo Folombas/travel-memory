@@ -161,3 +161,12 @@ html[data-theme="light"] body[data-trip="balkans-2018"]{
 }
 body[data-trip="balkans-2018"] .bg-aurora{background:radial-gradient(42% 52% at 18% 22%,rgba(138,154,91,.22),transparent 70%),radial-gradient(38% 46% at 82% 28%,rgba(198,93,58,.16),transparent 70%),radial-gradient(46% 56% at 52% 92%,rgba(30,58,95,.18),transparent 75%),linear-gradient(160deg,#0a1410,#0f1c16)}
 html[data-theme="light"] body[data-trip="balkans-2018"] .bg-aurora{background:radial-gradient(42% 52% at 18% 22%,rgba(74,93,35,.12),transparent 70%),radial-gradient(38% 46% at 82% 28%,rgba(139,58,31,.10),transparent 70%),linear-gradient(160deg,#f4f7f2,#e2e8e0)}
+
+/* balkans-m3-effects */
+body[data-trip="balkans-2018"] .diary-card{position:relative;overflow:hidden}
+body[data-trip="balkans-2018"] .diary-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--md-sys-color-secondary),var(--md-sys-color-primary));animation:balkan-shimmer 3s ease-in-out infinite}
+@keyframes balkan-shimmer{0%,100%{opacity:.6}50%{opacity:1}}
+body[data-trip="balkans-2018"] .story-block{border-left:3px solid var(--md-sys-color-primary);transition:border-color .4s var(--md-sys-motion-easing-emphasized)}
+body[data-trip="balkans-2018"] .story-block:hover{border-left-color:var(--md-sys-color-secondary)}
+body[data-trip="balkans-2018"] .ep-card{transition:transform .4s var(--md-sys-motion-easing-emphasized),box-shadow .4s}
+body[data-trip="balkans-2018"] .ep-card:hover{transform:translateY(-8px) scale(1.02)}
