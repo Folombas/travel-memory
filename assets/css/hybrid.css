@@ -170,3 +170,12 @@ body[data-trip="balkans-2018"] .story-block{border-left:3px solid var(--md-sys-c
 body[data-trip="balkans-2018"] .story-block:hover{border-left-color:var(--md-sys-color-secondary)}
 body[data-trip="balkans-2018"] .ep-card{transition:transform .4s var(--md-sys-motion-easing-emphasized),box-shadow .4s}
 body[data-trip="balkans-2018"] .ep-card:hover{transform:translateY(-8px) scale(1.02)}
+
+/* balkans-timeline-viz */
+.timeline-viz{display:flex;flex-wrap:wrap;gap:.8rem;padding:1.2rem;background:var(--md-sys-color-surface-container-low);border-radius:var(--md-sys-shape-corner-l);border:1px solid var(--md-sys-color-outline-variant)}
+.timeline-viz__node{flex:1;min-width:120px;padding:.8rem;border-radius:var(--md-sys-shape-corner-m);background:var(--md-sys-color-surface-container);border-left:3px solid var(--md-sys-color-outline-variant);display:flex;flex-direction:column;gap:.3rem;transition:all .3s var(--md-sys-motion-easing-emphasized)}
+.timeline-viz__node:hover{transform:translateY(-3px);box-shadow:var(--md-sys-elevation-2)}
+.timeline-viz__node--active{border-left-color:var(--md-sys-color-primary);background:color-mix(in srgb,var(--md-sys-color-primary) 10%,var(--md-sys-color-surface-container))}
+.timeline-viz__date{font-family:var(--md-ref-typeface-brand);font-size:1.1rem;font-weight:700;color:var(--md-sys-color-primary)}
+.timeline-viz__label{font-size:.82rem;color:var(--md-sys-color-on-surface-variant)}
+@media(max-width:640px){.timeline-viz{flex-direction:column}.timeline-viz__node{min-width:auto}}
