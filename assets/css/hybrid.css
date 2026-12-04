@@ -179,3 +179,29 @@ body[data-trip="balkans-2018"] .ep-card:hover{transform:translateY(-8px) scale(1
 .timeline-viz__date{font-family:var(--md-ref-typeface-brand);font-size:1.1rem;font-weight:700;color:var(--md-sys-color-primary)}
 .timeline-viz__label{font-size:.82rem;color:var(--md-sys-color-on-surface-variant)}
 @media(max-width:640px){.timeline-viz{flex-direction:column}.timeline-viz__node{min-width:auto}}
+
+/* balkans-m3-polish */
+body[data-trip="balkans-2018"] .longread-hero{min-height:85vh}
+body[data-trip="balkans-2018"] .longread-hero h1{font-size:clamp(2.8rem,7vw,5rem);letter-spacing:-.02em}
+body[data-trip="balkans-2018"] .story-block{position:relative;padding:1.4rem 1.6rem;border-radius:var(--md-sys-shape-corner-l);background:var(--md-sys-color-surface-container-low);border:1px solid var(--md-sys-color-outline-variant);box-shadow:var(--md-sys-elevation-1);transition:box-shadow .4s var(--md-sys-motion-easing-emphasized),transform .4s var(--md-sys-motion-easing-emphasized)}
+body[data-trip="balkans-2018"] .story-block:hover{box-shadow:var(--md-sys-elevation-3);transform:translateY(-2px)}
+body[data-trip="balkans-2018"] .story-block::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--md-sys-color-primary),var(--md-sys-color-secondary),var(--md-sys-color-tertiary));border-radius:var(--md-sys-shape-corner-l) var(--md-sys-shape-corner-l) 0 0;opacity:.7}
+body[data-trip="balkans-2018"] .diary-card{position:relative;overflow:hidden;padding:1.6rem;border-radius:var(--md-sys-shape-corner-l);background:linear-gradient(135deg,var(--md-sys-color-surface-container-low),var(--md-sys-color-surface-container));border-left:4px solid var(--md-sys-color-secondary);box-shadow:var(--md-sys-elevation-2)}
+body[data-trip="balkans-2018"] .diary-card::before{content:"\201C";position:absolute;top:-1.5rem;left:.8rem;font-family:var(--hy-serif,Georgia,serif);font-size:8rem;color:var(--md-sys-color-secondary);opacity:.15;line-height:1}
+body[data-trip="balkans-2018"] .diary-card blockquote{font-family:var(--hy-serif,Georgia,serif);font-style:italic;font-size:clamp(1.1rem,2.4vw,1.4rem);line-height:1.6;color:var(--md-sys-color-on-surface);position:relative;z-index:1}
+body[data-trip="balkans-2018"] .ep-card{position:relative;overflow:hidden;border-radius:var(--md-sys-shape-corner-l);background:var(--md-sys-color-surface-container-low);border:1px solid var(--md-sys-color-outline-variant);transition:all .4s var(--md-sys-motion-easing-emphasized)}
+body[data-trip="balkans-2018"] .ep-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:var(--md-sys-elevation-4);border-color:var(--md-sys-color-primary)}
+body[data-trip="balkans-2018"] .ep-card__thumb{position:relative;overflow:hidden}
+body[data-trip="balkans-2018"] .ep-card__thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6) 100%);opacity:0;transition:opacity .4s}
+body[data-trip="balkans-2018"] .ep-card:hover .ep-card__thumb::after{opacity:1}
+body[data-trip="balkans-2018"] .section-card{padding:1.4rem;border-radius:var(--md-sys-shape-corner-l);background:var(--md-sys-color-surface-container-low);border:1px solid var(--md-sys-color-outline-variant);text-decoration:none;color:var(--md-sys-color-on-surface);transition:all .4s var(--md-sys-motion-easing-emphasized);display:flex;flex-direction:column;gap:.5rem}
+body[data-trip="balkans-2018"] .section-card:hover{transform:translateY(-6px);box-shadow:var(--md-sys-elevation-3);border-color:var(--md-sys-color-primary)}
+body[data-trip="balkans-2018"] .section-card__icon{font-size:2rem}
+body[data-trip="balkans-2018"] .m3-card-filled{background:var(--md-sys-color-surface-container-highest)}
+body[data-trip="balkans-2018"] .money-bar i{background:linear-gradient(90deg,var(--md-sys-color-primary),var(--md-sys-color-secondary))}
+body[data-trip="balkans-2018"] .chip{transition:all .3s var(--md-sys-motion-easing-standard)}
+body[data-trip="balkans-2018"] .chip:hover{transform:translateY(-2px);box-shadow:var(--md-sys-elevation-1)}
+@media(prefers-reduced-motion:reduce){
+body[data-trip="balkans-2018"] *{transition:none!important;animation:none!important}
+body[data-trip="balkans-2018"] .story-block:hover,body[data-trip="balkans-2018"] .ep-card:hover,body[data-trip="balkans-2018"] .section-card:hover{transform:none}
+}
