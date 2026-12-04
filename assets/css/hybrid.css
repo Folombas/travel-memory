@@ -141,3 +141,23 @@ html[data-theme="light"] body[data-trip="dominican-2017"] .bg-aurora{background:
 .pager__time,.pager__hint{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant)}
 .resume{white-space:nowrap}
 @media(max-width:760px){.archive-panel{grid-template-columns:1fr;justify-items:center}.pager{grid-template-columns:1fr}.pager__side--next{justify-content:flex-start;text-align:left}.status-row{flex-wrap:wrap}}
+
+/* balkans-v1 */
+body[data-trip="balkans-2018"]{
+--md-sys-color-primary:#8a9a5b;--md-sys-color-on-primary:#1f2810;--md-sys-color-primary-container:#2f3d1a;--md-sys-color-on-primary-container:#c8d49a;
+--md-sys-color-secondary:#c65d3a;--md-sys-color-on-secondary:#3a1408;--md-sys-color-secondary-container:#5c2a1a;--md-sys-color-on-secondary-container:#f5c4a8;
+--md-sys-color-tertiary:#1e3a5f;--md-sys-color-on-tertiary:#d8e4f0;--md-sys-color-tertiary-container:#2a4f7a;--md-sys-color-on-tertiary-container:#a8c4e0;
+--md-sys-color-surface:#0a1410;--md-sys-color-surface-container-lowest:#060d0a;--md-sys-color-surface-container-low:#0f1c16;--md-sys-color-surface-container:#142420;--md-sys-color-surface-container-high:#1a2e28;--md-sys-color-surface-container-highest:#203830;
+--md-sys-color-on-surface:#e8f0ea;--md-sys-color-on-surface-variant:#9ab0a2;--md-sys-color-outline:#4a6358;--md-sys-color-outline-variant:#263d33;
+--sea-500:#8a9a5b;--sea-300:#c8d49a;--sand-500:#c65d3a;--sand-200:#f5c4a8;--deep-950:#0a1410;--deep-900:#0f1c16;--deep-800:#1a2e28;--foam:#e8f0ea;--foam-dim:#9ab0a2;--coral:#c65d3a;
+}
+html[data-theme="light"] body[data-trip="balkans-2018"]{
+--md-sys-color-primary:#4a5d23;--md-sys-color-on-primary:#ffffff;--md-sys-color-primary-container:#c8d49a;--md-sys-color-on-primary-container:#1f2810;
+--md-sys-color-secondary:#8b3a1f;--md-sys-color-on-secondary:#ffffff;--md-sys-color-secondary-container:#f5c4a8;--md-sys-color-on-secondary-container:#3a1408;
+--md-sys-color-tertiary:#1e3a5f;--md-sys-color-tertiary-container:#a8c4e0;--md-sys-color-on-tertiary-container:#0a1a2e;
+--md-sys-color-surface:#f4f7f2;--md-sys-color-surface-container-lowest:#ffffff;--md-sys-color-surface-container-low:#eef2ec;--md-sys-color-surface-container:#e8ede6;--md-sys-color-surface-container-high:#e2e8e0;--md-sys-color-surface-container-highest:#dce3da;
+--md-sys-color-on-surface:#1a2420;--md-sys-color-on-surface-variant:#3f4d45;--md-sys-color-outline:#6f7d75;--md-sys-color-outline-variant:#bec9c1;
+--sea-500:#4a5d23;--sea-300:#4a5d23;--sand-500:#8b3a1f;--sand-200:#3a1408;--deep-950:#f4f7f2;--deep-900:#eef2ec;--deep-800:#dce3da;--foam:#1a2420;--foam-dim:#3f4d45;
+}
+body[data-trip="balkans-2018"] .bg-aurora{background:radial-gradient(42% 52% at 18% 22%,rgba(138,154,91,.22),transparent 70%),radial-gradient(38% 46% at 82% 28%,rgba(198,93,58,.16),transparent 70%),radial-gradient(46% 56% at 52% 92%,rgba(30,58,95,.18),transparent 75%),linear-gradient(160deg,#0a1410,#0f1c16)}
+html[data-theme="light"] body[data-trip="balkans-2018"] .bg-aurora{background:radial-gradient(42% 52% at 18% 22%,rgba(74,93,35,.12),transparent 70%),radial-gradient(38% 46% at 82% 28%,rgba(139,58,31,.10),transparent 70%),linear-gradient(160deg,#f4f7f2,#e2e8e0)}
