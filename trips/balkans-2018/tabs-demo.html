@@ -114,4 +114,19 @@ document.querySelectorAll('.m3-tab-secondary').forEach(function(tab) {
   });
 })();
 </script>
+
+<div class="m3-snackbar-enhanced" id="snackbar-enhanced" role="status" aria-live="polite">
+  <span class="m3-snackbar-enhanced__text">Добро пожаловать в Балканы 2018!</span>
+  <button class="m3-snackbar-enhanced__action" onclick="this.parentElement.classList.remove('is-visible')">Закрыть</button>
+</div>
+
+<script>
+setTimeout(function() {
+  var sb = document.getElementById('snackbar-enhanced');
+  if (sb) {
+    sb.classList.add('is-visible');
+    setTimeout(function() { sb.classList.remove('is-visible'); }, 5000);
+  }
+}, 1000);
+</script>
 </body></html>
