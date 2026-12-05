@@ -1,4 +1,15 @@
-<!DOCTYPE html><html lang="ru" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Граница · Балканы 2018 · Travel Memory</title><meta name="theme-color" content="#0a1410"><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/css/longread.css"><link rel="stylesheet" href="../../assets/css/m3.css"><link rel="stylesheet" href="../../assets/css/hybrid.css"><link rel="stylesheet" href="../../assets/css/m3-latest.css"><script defer src="../../assets/js/longread.js"></script><script defer src="../../assets/js/m3.js"></script><script defer src="../../assets/js/m3-polish.js"></script><script defer src="../../assets/js/hybrid.js"></script><script defer src="../../assets/js/showcase.js"></script></head>
+<!DOCTYPE html><html lang="ru" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Граница · Балканы 2018 · Travel Memory</title><meta name="theme-color" content="#0a1410"><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/css/longread.css"><link rel="stylesheet" href="../../assets/css/m3.css"><link rel="stylesheet" href="../../assets/css/hybrid.css"><link rel="stylesheet" href="../../assets/css/m3-latest.css"><script defer src="../../assets/js/longread.js"></script><script defer src="../../assets/js/m3.js"></script><script defer src="../../assets/js/m3-polish.js"></script><script defer src="../../assets/js/hybrid.js"></script><script defer src="../../assets/js/showcase.js"></script><meta name="view-transition" content="same-origin">
+
+<style>
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+::view-transition-old(root) { animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+::view-transition-new(root) { animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.site-header { view-transition-name: app-bar; }
+.brand { view-transition-name: brand; }
+.longread-hero { view-transition-name: hero; }
+</style>
+</head>
 <body data-page="longread" data-trip="balkans-2018">
 <a class="skip-link" href="#main">К содержимому</a>
 <div class="bg-aurora" aria-hidden="true"></div>
@@ -25,4 +36,21 @@
 </article></main>
 <footer class="site-footer"><div class="wrap"><p>Travel Memory · Глава 03 · Балканы 2018</p></div></footer>
 <div class="grain" aria-hidden="true"></div>
+
+<script>
+// View Transitions для навигации
+document.addEventListener('click', function(e) {
+  var link = e.target.closest('a[href]');
+  if (!link || link.target === '_blank' || link.href.startsWith('#')) return;
+  if (!document.startViewTransition) return;
+  
+  var url = new URL(link.href, location.href);
+  if (url.origin !== location.origin) return;
+  
+  e.preventDefault();
+  document.startViewTransition(function() {
+    location.href = link.href;
+  });
+});
+</script>
 </body></html>
