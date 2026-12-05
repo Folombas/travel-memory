@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ru" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Демо Tab System · Travel Memory</title><link rel="stylesheet" href="../../assets/css/m3.css"><link rel="stylesheet" href="../../assets/css/hybrid.css"><link rel="stylesheet" href="../../assets/css/m3-latest.css"></head>
+<body data-page="demo">
+<div style="max-width:800px;margin:3rem auto;padding:2rem">
+<h1 style="font-family:var(--md-ref-typeface-brand);font-size:2.5rem;margin-bottom:2rem">M3 Tab System Demo</h1>
+
+<h2 style="margin-top:2rem">Primary Tabs (with icons)</h2>
+<div class="m3-tabs" role="tablist">
+<button class="m3-tab is-active" data-tab="tab1" role="tab" aria-selected="true"><span class="m3-tab__icon">📋</span>Обзор</button>
+<button class="m3-tab" data-tab="tab2" role="tab" aria-selected="false"><span class="m3-tab__icon">📜</span>История</button>
+<button class="m3-tab" data-tab="tab3" role="tab" aria-selected="false"><span class="m3-tab__icon">🗺️</span>Маршрут</button>
+<button class="m3-tab" data-tab="tab4" role="tab" aria-selected="false"><span class="m3-tab__icon">📸</span>Фото</button>
+</div>
+<div class="m3-tab-panel is-active" id="tab1"><h3>Обзор</h3><p>Контент вкладки "Обзор"</p></div>
+<div class="m3-tab-panel" id="tab2"><h3>История</h3><p>Контент вкладки "История"</p></div>
+<div class="m3-tab-panel" id="tab3"><h3>Маршрут</h3><p>Контент вкладки "Маршрут"</p></div>
+<div class="m3-tab-panel" id="tab4"><h3>Фото</h3><p>Контент вкладки "Фото"</p></div>
+
+<h2 style="margin-top:3rem">Secondary Tabs (pills)</h2>
+<div class="m3-tabs-secondary" role="tablist">
+<button class="m3-tab-secondary is-active" data-tab2="all">Все</button>
+<button class="m3-tab-secondary" data-tab2="2017">2017</button>
+<button class="m3-tab-secondary" data-tab2="2018">2018</button>
+<button class="m3-tab-secondary" data-tab2="2019">2019</button>
+<button class="m3-tab-secondary" data-tab2="2020">2020</button>
+</div>
+
+<script>
+// Primary tabs
+document.querySelectorAll('.m3-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.m3-tab').forEach(t => {
+      t.classList.remove('is-active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.m3-tab-panel').forEach(p => p.classList.remove('is-active'));
+    tab.classList.add('is-active');
+    tab.setAttribute('aria-selected', 'true');
+    document.getElementById(tab.dataset.tab).classList.add('is-active');
+  });
+});
+// Secondary tabs
+document.querySelectorAll('.m3-tab-secondary').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.m3-tab-secondary').forEach(t => t.classList.remove('is-active'));
+    tab.classList.add('is-active');
+  });
+});
+</script>
+</div>
+</body></html>
