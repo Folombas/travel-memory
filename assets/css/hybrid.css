@@ -663,3 +663,75 @@ body[data-trip="balkans-2018"] .story-block:hover,body[data-trip="balkans-2018"]
   height: 32px;
   font-size: 1rem;
 }
+
+/* m3-list-items · M3 List System */
+.m3-list {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-sys-shape-corner-l);
+  overflow: hidden;
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+.m3-list-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.m3-list-item:last-child { border-bottom: none; }
+.m3-list-item:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+}
+.m3-list-item__leading {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.m3-list-item__content {
+  flex: 1;
+  min-width: 0;
+}
+.m3-list-item__headline {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--md-sys-color-on-surface);
+  margin-bottom: 0.2rem;
+}
+.m3-list-item__supporting {
+  font-size: 0.875rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.m3-list-item__trailing {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 1.2rem;
+}
+.m3-list-item--two-line {
+  padding: 0.75rem 1.5rem;
+}
+.m3-list-item--three-line {
+  padding: 1rem 1.5rem;
+  align-items: flex-start;
+}
+.m3-list-item--three-line .m3-list-item__supporting {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* Dense variant */
+.m3-list--dense .m3-list-item {
+  padding: 0.5rem 1rem;
+}
+.m3-list--dense .m3-list-item__leading {
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+}
