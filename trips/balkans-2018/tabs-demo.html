@@ -80,4 +80,38 @@ document.querySelectorAll('.m3-tab-secondary').forEach(function(tab) {
   });
 })();
 </script>
+
+<script>
+(function() {
+  var anchor = document.querySelector('.m3-menu-anchor');
+  var menu = document.getElementById('theme-menu');
+  var toggle = document.getElementById('theme-toggle');
+  if (!anchor || !menu || !toggle) return;
+  
+  toggle.addEventListener('click', function(e) {
+    e.stopPropagation();
+    menu.classList.toggle('is-visible');
+    var rect = toggle.getBoundingClientRect();
+    menu.style.right = (window.innerWidth - rect.right) + 'px';
+    menu.style.top = (rect.bottom + 8) + 'px';
+  });
+  
+  menu.querySelectorAll('[data-theme-set]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var theme = btn.dataset.themeSet;
+      if (theme === 'auto') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+      localStorage.setItem('tm-theme', theme);
+      menu.classList.remove('is-visible');
+    });
+  });
+  
+  document.addEventListener('click', function(e) {
+    if (!anchor.contains(e.target)) menu.classList.remove('is-visible');
+  });
+})();
+</script>
 </body></html>

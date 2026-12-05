@@ -735,3 +735,66 @@ body[data-trip="balkans-2018"] .story-block:hover,body[data-trip="balkans-2018"]
   height: 32px;
   font-size: 1rem;
 }
+
+/* m3-menu-dropdown · M3 Menu System */
+.m3-menu {
+  position: absolute;
+  min-width: 180px;
+  background: var(--md-sys-color-surface-container-high);
+  border-radius: var(--md-sys-shape-corner-m);
+  box-shadow: var(--md-sys-elevation-3);
+  padding: 0.5rem 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9) translateY(-10px);
+  transform-origin: top right;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+}
+.m3-menu.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+.m3-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.5rem;
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.m3-menu__item:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+}
+.m3-menu__item--disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+.m3-menu__icon {
+  font-size: 1.3rem;
+  width: 24px;
+  text-align: center;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.m3-menu__divider {
+  height: 1px;
+  background: var(--md-sys-color-outline-variant);
+  margin: 0.5rem 0;
+}
+.m3-menu__label {
+  padding: 0.5rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-on-surface-variant);
+}
+/* Anchor button */
+.m3-menu-anchor {
+  position: relative;
+  display: inline-block;
+}
