@@ -47,4 +47,37 @@ document.querySelectorAll('.m3-tab-secondary').forEach(function(tab) {
 });
 </script>
 </div>
+
+<script>
+(function() {
+  var search = document.getElementById('search');
+  var input = search ? search.querySelector('input') : null;
+  var results = document.getElementById('search-results');
+  var trigger = search ? search.querySelector('button') : null;
+  if (!search || !input) return;
+  
+  trigger.addEventListener('click', function() {
+    search.classList.toggle('is-open');
+    if (search.classList.contains('is-open')) input.focus();
+    else results.classList.remove('is-visible');
+  });
+  
+  input.addEventListener('input', function() {
+    var q = input.value.toLowerCase();
+    if (q.length < 2) { results.classList.remove('is-visible'); return; }
+    results.querySelectorAll('.m3-search-result').forEach(function(r) {
+      var text = r.textContent.toLowerCase();
+      r.style.display = text.includes(q) ? 'flex' : 'none';
+    });
+    results.classList.add('is-visible');
+  });
+  
+  document.addEventListener('click', function(e) {
+    if (!search.contains(e.target)) {
+      search.classList.remove('is-open');
+      results.classList.remove('is-visible');
+    }
+  });
+})();
+</script>
 </body></html>
